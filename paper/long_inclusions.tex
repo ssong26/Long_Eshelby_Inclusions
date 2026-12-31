@@ -1,0 +1,883 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\bOm}{\overline{\Omega}}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ax}{\mathbf a}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Gh}{\widehat G}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\re}{Re}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{The strong Eshelby conjecture for eigenstresses with two equal principal values: long inclusions}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+A bounded connected inclusion in an infinite isotropic elastic solid carries a uniform eigenstress with principal values $k_1=k_2\ne k_3$, and the induced strain is uniform in the inclusion. Must the inclusion be an ellipsoid? Let $c=k_1(1-2\nu)/(k_3-k_1)$. The question is open for $-1<c<\frac12$; for $-1<c\le0$ it is open when the inclusion rotates. Uniform strain implies two conditions on potentials of the inclusion, one for the Newtonian potential and one that also involves the biharmonic potential. We prove two results on long inclusions, in any orientation. (i) For $-1<c\le-c_0<0$, a Lipschitz inclusion with uniform strain is an ellipsoid if the ellipsoid determined by its interior field is sufficiently long and has cross-sections of bounded aspect ratio, provided that $|c|\ge\frac1{48}$ or that the angle between its long axis and the $x_3$-axis has sine at least $\frac14$. The required length is not computed. (ii) The first condition alone does not suffice for a known route to the conjecture: there are long connected tilted bodies that satisfy it exactly and for which a certain integral $J$ is negative, whereas for $c<0$ the conjecture is equivalent to $J\ge0$ for all inclusions with uniform strain. The conjecture remains open for $-1<c<\frac12$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Eshelby \cite{Eshelby} showed that a uniform eigenstrain in an ellipsoidal inclusion induces a uniform strain inside it. The strong Eshelby conjecture is the converse for a single eigenstrain. For isotropic solids in three dimensions it is known when the principal values of the eigenstress are all equal \cite{KM,Liu} or all distinct \cite{ACKLM}. The case of exactly two equal values is open in general and is listed as problem PC-90197 in \cite{PC2021}.
+
+Let $\Om\subset\R^3$ be a nonempty bounded connected Lipschitz domain in an infinite homogeneous isotropic solid with Poisson's ratio $\nu$. The eigenstress is $\operatorname{diag}(k_1,k_1,k_3)$ with $k_1\ne k_3$; write $e=e_3$ and
+\begin{equation}\label{c}
+c=\frac{k_1(1-2\nu)}{k_3-k_1}.
+\end{equation}
+Let $\chi_\Om$ be the characteristic function of $\Om$ and
+\[
+U=-\frac1{4\pi|x|}*\chi_\Om,\qquad H=-\frac{|x|}{8\pi}*\chi_\Om,\qquad\Delta U=\chi_\Om,\quad\Delta H=U .
+\]
+If the induced strain is constant in $\Om$ (\emph{uniform strain}), then
+\begin{itemize}
+\item[(F)] $\pd_eU$ is an affine function in $\Om$, and
+\item[(K)] $\pd_{ee}H-cU$ is a polynomial of degree at most $2$ in $\Om$;
+\end{itemize}
+see \cite[Lemmas 2 and 3]{Song}. Every ellipsoid, in any orientation, satisfies both conditions for every $c$. It is known that $\Om$ is an ellipsoid if $c\le-1$ or $c\ge\frac12$ \cite{Song}, and if $-1<c\le0$ and $e$ is a principal direction of the inertia tensor of $\Om$ \cite{Mort}. We call $\Om$ \emph{tilted} if $e$ is not such a direction.
+
+\subsection{Results}
+For $c<0$ the interior field of an inclusion with uniform strain determines a \emph{matched ellipsoid} $E$ (\cite{SongOR}, see \eqref{match}); if $\Om$ is an ellipsoid, then $E=\Om$. Let $a_1\ge a_2\ge a_3$ be the semi-axes of $E$, and let $\gamma$ be the angle between $e$ and the longest axis of $E$.
+
+\begin{theorem}\label{main}
+Let $0<c_0<1$ and $\Lambda\ge1$. There is a number $A_0=A_0(c_0,\Lambda)$ with the following property. Let $\Om$ be a bounded connected Lipschitz domain with uniform strain for some $c\in(-1,-c_0]$, and let its matched ellipsoid satisfy $a_1/a_2\ge A_0$ and $a_2/a_3\le\Lambda$. Suppose also that
+\begin{equation}\label{angle}
+|c|\ge\tfrac1{48}\qquad\text{or}\qquad\sin\gamma\ge\tfrac14 .
+\end{equation}
+Then $\Om$ is an ellipsoid.
+\end{theorem}
+
+No symmetry of $\Om$ is assumed. The proof is by contradiction and compactness, so it gives no value for $A_0$.
+
+The second result concerns a possible shortcut. Let $\bar x$ be the centroid of $\Om$, $M=\int_\Om(x-\bar x)\otimes(x-\bar x)\dd x$ and
+\begin{equation}\label{J}
+J(\Om)=\iint_{\Om\times\Om}\frac{(r\cdot M^{-1}r)\,(3(e\cdot r)^2-|r|^2)}{|r|^5}\dd x\dd y,\qquad r=x-y .
+\end{equation}
+If (F) and (K) hold, then $J=4c\int_{S^2}d$ with a function $d\ge0$ that vanishes almost everywhere if and only if $\Om$ is an ellipsoid \cite[Lemmas 6.1 and 6.2]{Mort} (the parameter there is $2c$). So for $c<0$ an inclusion with uniform strain has $J\le0$, with equality exactly for ellipsoids, and the conjecture for this $c$ is equivalent to $J\ge0$ for all such inclusions. In \cite{Mort} the inequality $J\ge0$ is derived from (F) alone for inclusions that are not tilted. In \cite{DY} it is derived from (F) alone, in a candidate proof, for all inclusions for which the condition number of $M$ is at most $7+4\sqrt3$. The next theorem shows that some restriction of this kind is necessary.
+
+\begin{theorem}\label{neg}
+There are bounded connected open sets $\Om_L$, defined for all sufficiently large $L$, that satisfy {\rm(F)} exactly, are star-shaped with respect to a ball, are tilted, and have
+\[
+J(\Om_L)=-(q+o(1))\,\frac{(\log L)^2}{L^2}\qquad(L\to\infty),\qquad q>0 .
+\]
+Their length is of order $L$ and their width is bounded. In particular $J(\Om_L)<0$ for large $L$.
+\end{theorem}
+
+We do not claim that these sets satisfy (K), and so we do not claim that they are counterexamples to the conjecture. By \cite[Lemmas 6.1 and 6.2]{Mort} they do not satisfy (K) for any $c\ge0$; for $c<0$ we have not examined this. The two theorems complement each other. For long tilted inclusions (F) alone does not give the sign of $J$, and the proof of Theorem~\ref{main} uses both conditions.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+Several of the works below are public notes or platform submissions that have not been peer reviewed.
+\begin{itemize}
+\item \emph{Zhang's notes.} The note \texttt{negative\_reduction.md} in \cite{DY} announces a stronger statement than Theorem~\ref{main}: for $c\le-c_0<0$ the condition number of $M$ is bounded for all inclusions with uniform strain that are not ellipsoids, long and flat ones included, without \eqref{angle}. It describes itself as ``incomplete in places''. For long inclusions it cites a ``quantitative bulk theorem'' and an argument for the ``rod tips'' whose proofs are not in the public files that we have found, so we could not check them or compare them with ours. \emph{The present proof of Theorem~\ref{main} was found after reading this note, and its general plan, namely to argue by contradiction with a sequence of ever longer inclusions, to treat the middle part and the ends separately and to magnify the ends, is taken from it.} The steps carried out in Sections \ref{sec:plane}--\ref{sec:end} were worked out for this paper.
+\item \emph{Moderate aspect ratio.} The same repository contains a candidate proof that for $c\le0$ an inclusion with uniform strain is an ellipsoid if the condition number of $M$ is at most $7+4\sqrt3$ (\texttt{arbitrary\_tilt\_inertia.md}). It does not reach long inclusions.
+\item \emph{(F) alone.} The note \texttt{annular\_first\_law\_gap.md} in \cite{DY} constructs solid tori, not tilted, that satisfy (F) exactly and violate a different inequality; for them $J\ge0$ by \cite{Mort}. The same repository shows by abstract examples, not realised by domains, that its own reduced identities do not give $J\ge0$ beyond the stated condition number. We have not found Theorem~\ref{neg} in the literature.
+\item \emph{Results used here.} The matched ellipsoid, the properties of the interior field in Section~\ref{sec:prelim} and the focal criterion (Lemma~\ref{facts}(v)) are from \cite{SongOR}; the sign in Lemma~\ref{facts}(iii) is due to \cite{DY,Ma}.
+\end{itemize}
+
+\subsection{Idea of the proofs}
+For $c<0$ the operator behind (K) is positive, and an energy inequality compares $\Om$ with its matched ellipsoid $E$ (Lemma~\ref{energy}). Suppose that there are inclusions $\Om_j\ne E_j$ with $a_1/a_2\to\infty$. We consider the smallest distance from the ends of $E_j$ beyond which $\Om_j$ is close to $E_j$ in the natural sense. If this distance is large compared with the scale $a_3^2/a_1$ of the tips, the energy inequality and the logarithmic divergence of the potential of a long body show first that $\Om_j$ has the line density of $E_j$ on large scales (Section~\ref{sec:log}), and then, by induction over dyadic scales, on all scales down to a large multiple of the width (Section~\ref{sec:dyadic}). In the limit the inclusion is a cylinder, and a planar argument with Schwarz functions shows that its cross-section is an ellipse (Section~\ref{sec:plane}), and the interior field identifies this ellipse with the cross-section of $E_j$. So the distance was not the smallest. The distance is therefore at most a multiple of the scale of the tips. There the limit of $E_j$ is a solid paraboloid, and an identity for the dilations that preserve the paraboloid shows that $\Om_j$ has the same limit (Section~\ref{sec:parab}). Then $\Om_j$ contains the focal set of $E_j$, and the focal criterion gives $\Om_j=E_j$.
+
+For Theorem~\ref{neg} we solve an obstacle problem whose obstacle is a quadratic polynomial plus a harmonic quartic term that does not depend on the coordinate in the direction $e$. The solution is the potential of a long body with a slightly bent centre line. Because of the bending the transversal second moments of the body are not isotropic, and this gives the sign of $J$.
+
+\subsection{Limits}
+Theorem~\ref{main} does not cover inclusions of moderate aspect ratio, flat inclusions, long inclusions whose cross-sections are themselves very flat, the limit $c\to0^-$, or small angles $\gamma$ together with $|c|<\frac1{48}$. We have no such result for $0\le c<\frac12$. Condition \eqref{angle} is used only to obtain the condition (M) of Lemma~\ref{parab}; we do not know whether it is needed.
+
+\section{Preliminaries for Theorem \ref{main}}\label{sec:prelim}
+
+\subsection{The operator and the interior field}
+Let $-1<c<0$ and $\kappa=|c|$. (In limits we also need $\kappa=1$; the statements of this section that do not refer to an inclusion, and Sections \ref{sec:plane} and \ref{sec:parab}, hold for all $0<\kappa\le1$.) Let $T$ be convolution with
+\begin{equation}\label{G}
+G(x)=\frac1{8\pi|x|}\Bigl(1+2\kappa-\frac{(e\cdot x)^2}{|x|^2}\Bigr),\qquad\Gh(\xi)=\frac{\kappa|\xi|^2+(e\cdot\xi)^2}{|\xi|^4}.
+\end{equation}
+Then $T\chi_\Om=cU-\pd_{ee}H$, $G$ is even and homogeneous of degree $-1$, and
+\begin{equation}\label{Gb}
+\frac{\kappa}{4\pi|x|}\le G(x)\le\frac{1+2\kappa}{8\pi|x|},\qquad|\pd^\alpha G(x)|\le C_\alpha|x|^{-1-|\alpha|},\qquad\frac\kappa{|\xi|^2}\le\Gh(\xi)\le\frac{1+\kappa}{|\xi|^2}.
+\end{equation}
+Write $\langle f,g\rangle=\int fg$ and $\|\sigma\|^2=\langle\sigma,T\sigma\rangle=(2\pi)^{-3}\int\Gh|\hat\sigma|^2$. This is a norm equivalent to that of $\dot H^{-1}(\R^3)$, with constants that depend only on a lower bound for $\kappa$. In particular
+\begin{equation}\label{dual}
+|\langle\sigma,f\rangle|\le C\|\sigma\|\,\|\nabla f\|_{L^2}.
+\end{equation}
+
+\begin{lemma}\label{facts}
+Let $\Om$ be a bounded connected Lipschitz domain with uniform strain and $-1<c<0$. After a translation the following holds.
+\begin{enumerate}
+\item[\rm(i)] There are $C_\Om>0$ and a positive definite matrix $A$ such that $T\chi_\Om=C_\Om-V$ in $\Om$, $V(x)=\frac12x\cdot Ax$. For every unit vector $b$, $|\Om|\,b\cdot Ab=\|\pd_b\chi_\Om\|^2$.
+\item[\rm(ii)] There are a unique ellipsoid $E$ and a unique $\theta>0$ with
+\begin{equation}\label{match}
+T(\theta\chi_E)=C_\Om-V\ \text{ in }E .
+\end{equation}
+$E$ is centred at $0$, and $\eta_E:=T(\theta\chi_E)+V-C_\Om\ge0$ in $\R^3$. Moreover $\frac\kappa{1+\kappa}\le\theta\le\frac{1+\kappa}\kappa$.
+\item[\rm(iii)] Let $l$ be the affine function with $\pd_eU=l$ in $\Om$, and $w=\pd_eU-l$. Then $w$ is Lipschitz, $w=0$ on $\bOm$, $\pd_ew\le0$ almost everywhere, and $|\nabla l|\le1$.
+\item[\rm(iv)] The function $\eta:=T\chi_\Om+V-C_\Om$ is of class $C^1$, $\eta=0$ and $\nabla\eta=0$ on $\bOm$, and
+\begin{equation}\label{lap}
+\Delta\eta=\kappa(1-\chi_\Om)-\pd_ew\ge\kappa(1-\chi_\Om).
+\end{equation}
+If $x_0\in\pd\Om$ and $r>0$, then $\max_{\overline{B_r(x_0)}}\eta\ge\kappa r^2/8$.
+\item[\rm(v)] If $\bOm$ contains the focal set of $E$, then $\Om=E$. The focal set is the filled ellipse with semi-axes $\sqrt{a_1^2-a_3^2}$, $\sqrt{a_2^2-a_3^2}$ in the plane of the two longer axes of $E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+These statements are in \cite[Sections 4 and 5]{SongOR}, where the operator is $T/\kappa$ and $\eta$ is $\kappa\Theta_\Om$: see (4.2) and the proof of Lemma 5.1 for (i), Lemma 5.1 for (ii), Lemmas 4.1--4.3 for (iii) and (iv), and Theorem 1.4 for (v). For the bounds on $\theta$ take traces: since $\Delta T\rho=-\kappa\rho-\pd_{ee}(U_\rho)$ with $\Delta U_\rho=\rho$, \eqref{match} gives $\tr A=\kappa+\alpha=\theta(\kappa+\beta)$, where $\alpha=\pd_{ee}U$ in $\Om$ and $\beta=\pd_{ee}U_{\chi_E}$ in $E$. By Plancherel's theorem $\alpha,\beta\in(0,1)$, being averages of $(e\cdot\xi)^2/|\xi|^2$; in the same way $|\nabla l|\le1$.
+\end{proof}
+
+Throughout, $\sigma=\theta\chi_E-\chi_\Om$, so that
+\begin{equation}\label{Ts}
+T\sigma=\eta_E-\eta,\qquad T\sigma=\eta_E\ \text{ and }\ \nabla T\sigma=\nabla\eta_E\ \text{ on }\bOm .
+\end{equation}
+
+\begin{lemma}\label{energy}
+Let $\mu$ be a bounded function that vanishes outside $E$, with $\int\eta\,\mu\ge0$, and let $\tau=\mu-\theta\chi_E$. Then
+\begin{equation}\label{en}
+\|\sigma\|^2+\int_\Om\eta_E\le-\langle\sigma,T\tau\rangle\le\|\sigma\|\,\|\tau\| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\nabla G$ is odd and $x\cdot\nabla G=-G$, $\int_\Om x\cdot\nabla T\chi_\Om=-\frac12\langle\chi_\Om,T\chi_\Om\rangle$. The left side is $-2\int_\Om V$ and the right side is $-\frac12(C_\Om|\Om|-\int_\Om V)$. So $\int_\Om V=\frac15C_\Om|\Om|$ and $\|\chi_\Om\|^2=\frac45C_\Om|\Om|$. In the same way $\|\theta\chi_E\|^2=\frac45C_\Om\theta|E|$.
+
+We have $\sigma+\tau=\mu-\chi_\Om$. As $\mu=0$ outside $E$, $\int(C_\Om-V)\mu=\langle\mu,T\theta\chi_E\rangle$, and $T\chi_\Om=C_\Om-V+\eta$. Hence
+\[
+\|\sigma+\tau\|^2=\|\mu\|^2-2\langle\mu,T\theta\chi_E\rangle-2\int\eta\mu+\|\chi_\Om\|^2
+=\|\tau\|^2-\tfrac45C_\Om(\theta|E|-|\Om|)-2\int\eta\mu .
+\]
+Also $\langle\chi_\Om,T\theta\chi_E\rangle=\int_\Om(C_\Om-V+\eta_E)=\frac45C_\Om|\Om|+\int_\Om\eta_E$, so
+$\|\sigma\|^2=\frac45C_\Om(\theta|E|-|\Om|)-2\int_\Om\eta_E$. Adding, we get $\|\sigma\|^2+\|\sigma+\tau\|^2+2\int_\Om\eta_E+2\int\eta\mu=\|\tau\|^2$. Expanding $\|\sigma+\tau\|^2$ and dividing by $2$ gives $\|\sigma\|^2+\int_\Om\eta_E+\int\eta\mu=-\langle\sigma,T\tau\rangle$.
+\end{proof}
+
+\subsection{A bilinear form}
+For a vector field $v$ of class $C^2$ with bounded gradient and a bounded $\sigma$ with compact support let
+\begin{equation}\label{B}
+\begin{aligned}
+\BB_v[\sigma]&=\int\sigma\dv(v\,T\sigma)\\
+&=\frac12\iint\sigma(x)\sigma(z)\bigl[(\dv v(x)+\dv v(z))G(x-z)+(v(x)-v(z))\cdot\nabla G(x-z)\bigr]\dd x\dd z .
+\end{aligned}
+\end{equation}
+The second expression follows from the first by symmetrisation, because $\nabla G$ is odd.
+\begin{lemma}\label{comm}
+Let $m(v)=\sup|\nabla v|+\sup_x|x-x_0||D^2v(x)|$ for some $x_0\in\R^3$. Then $|\BB_v[\sigma]|\le C\,m(v)\|\sigma\|^2$, where $C$ depends only on a lower bound for $\kappa$.
+\end{lemma}
+\begin{proof}
+Let $p=(-\Delta)^{-1}\sigma$ and $b=(-\Delta)^{-1}p:=-\frac{|x|}{8\pi}*\sigma$, so that $T\sigma=\kappa p-\pd_{ee}b$, $\sigma=\Delta^2b$ and $\|\nabla p\|_{L^2}$, $\|D^3b\|_{L^2}\le C\|\sigma\|$. The boundary terms at infinity in the integrations by parts below vanish, since $|D^kb|=O(|x|^{1-k})$ and $|v|=O(|x|)$. First,
+\[
+\begin{aligned}
+\int\sigma\dv(vp)&=\int(-\Delta p)(v\cdot\nabla p+p\dv v)\\
+&=\int\bigl(\pd_ip\,\pd_iv_k\,\pd_kp-\tfrac12|\nabla p|^2\dv v\bigr)+\int\bigl(|\nabla p|^2\dv v+p\,\nabla p\cdot\nabla\dv v\bigr).
+\end{aligned}
+\]
+By Hardy's inequality $\|p/|x-x_0|\|_{L^2}\le2\|\nabla p\|_{L^2}$, all terms are at most $Cm(v)\|\nabla p\|^2_{L^2}$. Secondly, with $B=\pd_{ee}b$,
+\[
+-\int\sigma\dv(vB)=\int\pd_i\Delta b\,\bigl(v_k\pd_k\pd_iB+\pd_iv_k\pd_kB+\dv v\,\pd_iB+B\,\pd_i\dv v\bigr).
+\]
+The last three terms are bounded as before, by Hardy's inequality for $B$. In the first term put $Z_i=\pd_i\pd_eb$, so $\pd_k\pd_iB=\pd_e\pd_kZ_i$, and integrate by parts in the direction $e$:
+\[
+\int\pd_i\Delta b\,v_k\,\pd_e\pd_kZ_i=-\int\Delta Z_i\,v_k\,\pd_kZ_i-\int\pd_i\Delta b\,\pd_ev_k\,\pd_kZ_i .
+\]
+The last term is bounded by $m(v)\|D^3b\|^2_{L^2}$, and the first equals $\int(\pd_lZ_i\,\pd_lv_k\,\pd_kZ_i-\frac12|\nabla Z|^2\dv v)$.
+\end{proof}
+
+\section{Cross-sections of a limiting cylinder}\label{sec:plane}
+\begin{lemma}\label{schwarz}
+Let $D\subset\R^2$ be compact and nonempty and the closure of its interior, and let $v\in C^1(\R^2)$ satisfy $\Delta v=1-\chi_D$, $\nabla v=0$ on $D$, and $v=\text{\rm(quadratic polynomial)}+O(\log|x|)$ at infinity, with the corresponding bound $\nabla v=\text{\rm(affine)}+O(|x|^{-1})$. Then $D$ is a solid ellipse.
+\end{lemma}
+\begin{proof}
+Identify $\R^2$ with $\mathbb C$, let $W=\R^2\setminus D$ and $S=\bar z-4\pd_zv$. Since $4\pd_{\bar z}\pd_zv=\Delta v$, $S$ is holomorphic in $W$; it is continuous on $\overline W$ and $S=\bar z$ on $\pd D$. So $S$ is a Schwarz function of $\pd D$ in the sense of Sakai \cite{Sakai}. No point of $\pd D$ is isolated in $\pd D$, since $D$ is the closure of its interior. By \cite[Theorem 5.2]{Sakai} $\pd D$ consists of finitely many analytic arcs and finitely many cusps and double points; the case in which $W$ lies on both sides of an arc does not occur, because then points of $\pd D$ would not be limits of interior points of $D$. By \cite[Corollary 5.4]{Sakai}, $S'(z)\to s(\zeta)^{-2}$ as $z\to\zeta$ in $W$ for every $\zeta\in\pd D$, where $s(\zeta)$ is a unit tangent to $\pd D$ at $\zeta$, written as a complex number.
+
+Let $a$ be a unit vector, written as a complex number. In $W$
+\[
+v_{aa}=\tfrac12\Delta v+2\re(a^2\pd_{zz}v)=\tfrac12\bigl(1-\re(a^2S')\bigr)
+\]
+is harmonic and bounded, has a limit at infinity, and its boundary values are $\frac12(1-\re(a/s)^2)\ge0$. By the maximum principle $v_{aa}\ge0$ in $W$. Moreover $D^2v=0$ almost everywhere on $D$, and $\pd D$ is a null set. All second derivatives of $v$ are bounded, since $|\pd_{zz}v|$ is controlled by $v_{aa}$ for two choices of $a$. As $v\in W^{2,p}_{\rm loc}$, $\nabla v$ is Lipschitz, and $v_{aa}\ge0$ almost everywhere for every $a$. So $v$ is convex. So $v$ attains its minimum exactly on a closed convex set $D'\supset D$. In the interior of $D'$ we have $\Delta v=0$, so this open set has no point in $W$, and $D'\subset D$ because $D'$, being convex with nonempty interior, is the closure of its interior. Thus $D$ is convex.
+
+Now $W\cup\{\infty\}$ is simply connected with a Jordan curve as boundary. Let $\varphi$ map $\{|\zeta|>1\}$ conformally onto $W$ with $\varphi(\zeta)=k\zeta+O(1)$ at infinity, $k\neq0$; it extends to a homeomorphism of the closures. The function $\overline{S(\varphi(1/\bar\zeta))}$ is holomorphic in $0<|\zeta|<1$, has at most a simple pole at $0$ because $S$ grows at most linearly, and has the boundary values $\varphi(\zeta)$ on $|\zeta|=1$. So $\varphi$ extends to a holomorphic function in $\mathbb C\setminus\{0\}$ with at most a simple pole at $0$ and at infinity, $\varphi(\zeta)=k\zeta+k_0+k_1/\zeta$. Hence $\pd D=\varphi(\{|\zeta|=1\})$ is an ellipse or a segment, and not a segment because $D$ has interior points.
+\end{proof}
+
+Let $\ax$ be a unit vector and write $x=(s,X)$, $s=x\cdot\ax$, $X\in\ax^\perp\cong\R^2$. We choose the coordinates $X=(x_1,x_2)$ such that $e=\cos\gamma\,\ax+\sin\gamma\,e_1$, $0\le\gamma\le\pi$.
+
+\begin{lemma}\label{plane}
+Let $\kappa>0$, and let $D\subset\R^2$ be compact with nonempty interior and equal to the closure of its interior. Let $U_D$ and $H_D$ be planar potentials with $\Delta U_D=\chi_D$, $\Delta H_D=U_D$, given by the kernels $\frac1{2\pi}\log|X|$ and $\frac1{8\pi}|X|^2(\log|X|-1)$. Suppose that there are a quadratic polynomial $q$ and, if $\sin\gamma\ne0$, an affine function $l$ such that the functions
+\[
+\eta=-\kappa U_D-\sin^2\!\gamma\,\pd_{11}H_D+q,\qquad\omega=\pd_1U_D-l
+\]
+satisfy $\eta=0$, $\nabla\eta=0$ and $\omega=0$ on $D$ and $\pd_1\omega\le0$ almost everywhere in $\R^2$. If $\sin\gamma=0$, only the conditions on $\eta$ are assumed, together with $\Delta\eta=\kappa(1-\chi_D)$. Then $D$ is a solid ellipse.
+\end{lemma}
+\begin{proof}
+If $\sin\gamma=0$, apply Lemma~\ref{schwarz} to $v=\eta/\kappa$. The growth condition holds because $v=-U_D+q/\kappa$ and $D$ is bounded. Let $\sin\gamma\neq0$. All second derivatives of $U_D$ and $\eta$ are in $L^p_{\rm loc}$ for $p<\infty$, and a Sobolev function that vanishes on a set has zero gradient almost everywhere on it. So $\nabla\pd_1U_D=\nabla l$ and $\pd_{22}U_D=1-\pd_{11}U_D$ are constant almost everywhere on $D$: there is a symmetric matrix $M_0$ with $\tr M_0=1$ and $D^2U_D=M_0$ a.e.\ on $D$. Let
+\[
+u=U_D-\tfrac12X\cdot M_0X-l(0)x_1,\qquad\Delta u=\chi_D-1,\qquad\pd_1u=\omega .
+\]
+
+\emph{Step 1: topology.} Let $W=\R^2\setminus D$. The continuous function $\omega$ is nonincreasing in $x_1$. We claim that $W$ is connected. Otherwise let $O$ be a bounded component. As $\Delta\omega=\pd_1\chi_D$, $\omega$ is harmonic in $O$ and zero on $\pd O\subset D$, so $\omega=0$ in $O$. Choose $P\in\pd O$ whose height $x_2$ is interior to the range of heights of $O$, and a disc $B\subset\operatorname{int}D$ so close to $P$ that its heights belong to this range. For a height $h_0$ of $B$ there is a point of $O$ at height $h_0$, and a small vertical segment in $O$ through it. By monotonicity $\omega=0$ in a rectangle $(\alpha,\beta)\times(h_0-\delta,h_0+\delta)$ that meets both $B$ and $O$ in open sets containing pieces of all heights in the interval. There $\pd_1\chi_D=\Delta\omega=0$, so $\chi_D$ depends only on $x_2$ in the rectangle, but it is $1$ in $B$ and $0$ in $O$, a contradiction. The same argument shows that if two components of $\operatorname{int}D$ contain points at the same height, then $D$ contains a rectangle that joins them. So the components $D_1,D_2,\dots$ of $\operatorname{int}D$ have disjoint projections $I_1,I_2,\dots$ to the $x_2$-axis, and every $D_j$ meets every horizontal line in an interval or not at all.
+
+On $D_j$ we have $D^2u=0$ a.e.\ and $\pd_1u=0$, so $\nabla u=(0,\alpha_j)$ with a constant $\alpha_j$. In the open strip $\R\times I_j$, $D$ is the closure of $D_j$ relative to the strip.
+
+\emph{Step 2: arcs.} In the strip put $S_j=\bar z+4\pd_z(u-\alpha_jx_2)$. It is holomorphic outside $D$ and equals $\bar z$ on $\pd D$. By \cite[Theorem 5.2]{Sakai} the boundary of $D_j$ in the strip is locally a finite union of analytic arcs with $D_j$ on one side and $W$ on the other, and of isolated exceptional points. Not all these arcs are horizontal segments: horizontal segments and exceptional points lie at countably many heights, and at any other height $h\in I_j$ the right end point of $D_j\cap\{x_2=h\}$ lies in $\pd D_j$. So there is a non-exceptional analytic arc $\Gamma_j\subset\pd D_j$ on which the component $n_1$ of the unit normal $n$ does not vanish.
+
+\emph{Step 3: a formula for $x_1$.} In $W$ let $f=\pd_1\omega-i\pd_2\omega$, which is holomorphic. It extends holomorphically across $\Gamma_j$, because $\omega$ is harmonic in $W$ near $\Gamma_j$ with boundary values $0$ on an analytic arc; so $f'$ is defined on $\Gamma_j$. Across $\Gamma_j$ the second derivatives of $U_D$ jump by $-n\otimes n$ from $D_j$ to $W$, and the fourth derivatives of $H_D$ jump by $-n\otimes n\otimes n\otimes n$. In what follows values on $\Gamma_j$ are limits from $W$, and $n$ is also used for the complex number $n_1+in_2$. Since $\omega=0$ in $D_j$, we get $\nabla\omega=-n_1n$ and
+\begin{equation}\label{f}
+f=-n_1\bar n,\qquad 2f+1=n\bar n-(n+\bar n)\bar n=-\bar n^2,\qquad n_1^2(2f+1)=-f^2 .
+\end{equation}
+Since $\eta=0$ and $\nabla\eta=0$ on $D$, also $\pd_1\eta+\kappa\omega=0$ on $D$. So $\Pi:=\pd_{111}H_D-l_1$, with $l_1$ the affine function defined by $\pd_1\eta+\kappa\omega=-\sin^2\!\gamma\,\Pi$, vanishes on $D$, and on $\Gamma_j$ we have $\nabla\Pi=-n_1^3n$. In $W$, $\Delta\Pi=\pd_{111}U_D=\pd_{11}\omega=\Delta(\frac12x_1\pd_1\omega)$. So $\Psi=\Pi-\frac12x_1\pd_1\omega$ is harmonic in $W$, and $g=\pd_1\Psi-i\pd_2\Psi$ is holomorphic there. On $\Gamma_j$, where $\pd_1\omega=-n_1^2$, $\pd_1\Pi-i\pd_2\Pi=-n_1^3\bar n=n_1^2f$, and $2\pd_z(\frac12x_1\pd_1\omega)=\frac12\pd_1\omega+\frac12x_1f'$, we obtain with \eqref{f}
+\[
+g=n_1^2f+\tfrac12n_1^2-\tfrac12x_1f'=-\tfrac12f^2-\tfrac12x_1f' .
+\]
+The function $f$ is not constant. Otherwise $\omega$ would be affine in the connected set $W$ and zero on $\pd D$, and not identically zero because $f\ne0$ on $\Gamma_j$; then $\pd D$ would lie on a line. Hence
+\begin{equation}\label{R}
+x_1=R(z)\ \text{ on }\Gamma_j,\qquad R=-\frac{f^2+2g}{f'}\ \text{ meromorphic in }W .
+\end{equation}
+
+\emph{Step 4: all $\alpha_j$ are equal.} Let $S_0=\bar z+4\pd_zu$, a holomorphic function in $W$. As $\pd_zx_2=\frac1{2i}$, $S_j=S_0+2i\alpha_j$, and on $\Gamma_j$
+\[
+x_1=\tfrac12(z+\bar z)=\tfrac12(z+S_0(z))+i\alpha_j .
+\]
+So the meromorphic function $R-\frac12(z+S_0)$ equals the constant $i\alpha_j$ on the arc $\Gamma_j$. The functions $S_0$ and $g$ also extend holomorphically across $\Gamma_j$, because $\Psi$ is harmonic in $W$ near $\Gamma_j$ with the analytic boundary values $\frac12x_1n_1^2$, and $S_j$ is the Schwarz function of an analytic arc. By the identity theorem $R-\frac12(z+S_0)=i\alpha_j$ in all of $W$. Hence $\alpha_j=:\alpha$ does not depend on $j$.
+
+\emph{Step 5.} The function $v=\alpha x_2-u$ satisfies $\Delta v=1-\chi_D$, and $\nabla v=0$ in $\operatorname{int}D$ and hence on $D$. Up to a quadratic polynomial it is $-U_D$, so it has the growth required in Lemma~\ref{schwarz}. That lemma completes the proof.
+\end{proof}
+
+\section{Rigidity of the paraboloid}\label{sec:parab}
+Let $Q(X)=\frac12X\cdot BX$ with a positive definite $2\times2$ matrix $B$, and let
+\[
+P=\{(p,X)\in\R\times\R^2:p>Q(X)\},\qquad Q^*(m)=\tfrac12m\cdot B^{-1}m .
+\]
+Here $p=x\cdot\ax$, and covectors are written $(\hat p,q)$ accordingly. Let
+\begin{equation}\label{etaP}
+\eta_P(p,X)=\varkappa\int_{\R^2}\Gh(1,-m)\,(m\cdot X-p-Q^*(m))_+\dd m,\qquad\varkappa>0 .
+\end{equation}
+Then $\eta_P\ge0$, and $\eta_P=0$ in $\overline P$.
+
+\emph{Condition} (M). There is $m_0\in\R^2$ with $8\Gh(1,m)+(m-m_0)\cdot\nabla_m\Gh(1,m)\ge0$ for all $m\in\R^2$.
+
+\begin{lemma}\label{M}
+Condition {\rm(M)} holds if $\kappa\ge\frac1{48}$ or $\sin\gamma\ge\frac14$.
+\end{lemma}
+\begin{proof}
+With $m=(m^1,m^2)$ and $\Xi=\cos\gamma+m^1\sin\gamma$ we have $\Gh(1,m)=\kappa(1+|m|^2)^{-1}+\Xi^2(1+|m|^2)^{-2}$.
+
+Let $\sin\gamma\ge\frac14$ and $m_0=(-\cot\gamma,0)$. Then $\Xi=(m^1-m_0^1)\sin\gamma$ is homogeneous of degree one about $m_0$. For all $m$
+\[
+\frac{2m\cdot(m-m_0)}{1+|m|^2}\le\frac{2|m|^2+2|\cot\gamma||m|}{1+|m|^2}\le1+\sqrt{1+\cot^2\gamma}=1+\frac1{\sin\gamma}\le5 .
+\]
+The derivative $(m-m_0)\cdot\nabla_m$ multiplies the first term of $\Gh(1,m)$ by at least $-5$ and the second by at least $2-10=-8$. So (M) holds.
+
+Let $\kappa\ge\frac1{48}$ and $m_0=0$. Since $m\cdot\nabla_m\Xi=\Xi-\cos\gamma$, the expression in (M), multiplied by $(1+|m|^2)^2$, is at least
+\[
+8\kappa(1+|m|^2)-2\kappa|m|^2+8\Xi^2+2\Xi(\Xi-\cos\gamma)-4\Xi^2\ge8\kappa+6\Xi^2-2\Xi\cos\gamma\ge8\kappa-\tfrac16\ge0 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{parab}
+Assume {\rm(M)}. Let $\Om_\infty\subset\R^3$ be measurable and $\sigma=\chi_P-\chi_{\Om_\infty}$ with $\|\sigma\|<\infty$. Suppose that $\int_{\Om_\infty}\eta_P<\infty$ and that $\eta:=\eta_P-T\sigma$ satisfies $\eta=0$ and $\nabla\eta=0$ almost everywhere on $\Om_\infty$. Then $\sigma=0$.
+\end{lemma}
+\begin{proof}
+Let $\beta=-m_0$, $b=B^{-1}\beta$ and
+\[
+v(p,X)=(2p-\beta\cdot X,\;X-b).
+\]
+In the coordinates $\tilde X=X-b$, $\tilde p=p-b\cdot B\tilde X-Q(b)$ we have $P=\{\tilde p>Q(\tilde X)\}$, and $v$ is the generator of $(\tilde p,\tilde X)\mapsto(e^{2t}\tilde p,e^t\tilde X)$. So $v$ is tangent to $\pd P$. Let $\phi$ be a smooth cut-off function, $\phi=1$ on $[0,1]$ and $\phi=0$ on $[2,\infty)$, $\phi_R(x)=\phi(|x|/R)$ and $v_R=\phi_Rv$, $R\ge1$. Then $v_R$ is tangent to $\pd P$, and $m(v_R)\le C$ for all $R$, with $x_0=0$. We have $\int_{\Om_\infty}\dv(\eta v_R)=0$ because the integrand vanishes almost everywhere, and $\int_P\dv(\eta v_R)=0$ by tangency. Subtracting, and using $\eta_P=0$ in $P$,
+\begin{equation}\label{id}
+\BB_{v_R}[\sigma]+\int_{\Om_\infty}\dv(\eta_Pv_R)=0 .
+\end{equation}
+
+\emph{First term.} The quadratic form $\BB_{v_R}$ is bounded with respect to $\|\cdot\|$, uniformly in $R$, by Lemma~\ref{comm}; for $\sigma$ without compact support it is defined by continuity, which is consistent with \eqref{id}. Indeed, by Hardy's inequality the multiplications by $\phi_\rho$ are bounded in $\dot H^{-1}$ uniformly in $\rho$, and they converge to the identity on the dense set of bounded functions with compact support. So $\sigma\phi_\rho\to\sigma$ in $\|\cdot\|$, $T(\sigma\phi_\rho)\to T\sigma$ in $H^1_{\rm loc}$, and $v_R$ has compact support. If $\sigma'$ is bounded with compact support, then $\BB_{v_R}[\sigma']=\BB_v[\sigma']$ for large $R$. For the affine field $v$ with linear part $L$, $\tr L=4$, the kernel in \eqref{B} is $8G(r)+Lr\cdot\nabla G(r)$. Its Fourier transform is $4\Gh-(L^T\xi)\cdot\nabla_\xi\Gh$, where $L^T(\hat p,q)=(2\hat p,\,q-\beta\hat p)$. Since $\Gh$ is homogeneous of degree $-2$, $\hat p\,\pd_{\hat p}\Gh=-2\Gh-q\cdot\nabla_q\Gh$, and the transform is
+\[
+\mathcal K(\hat p,q)=8\Gh+(q+\beta\hat p)\cdot\nabla_q\Gh=8\Gh+(q-m_0\hat p)\cdot\nabla_q\Gh ,\qquad|\mathcal K|\le C\Gh .
+\]
+By density $\BB_{v_R}[\sigma]\to\frac12(2\pi)^{-3}\int\mathcal K|\hat\sigma|^2$ as $R\to\infty$. By (M) and homogeneity $\mathcal K\ge0$.
+
+\emph{Second term.} We have $\dv(\eta_Pv_R)=\phi_R(\eta_P\dv v+v\cdot\nabla\eta_P)+\eta_P\,v\cdot\nabla\phi_R$, and the integral of the last term over $\Om_\infty$ tends to $0$, since $|v\cdot\nabla\phi_R|\le C\chi_{\{R\le|x|\le2R\}}$. Let $l_m=m\cdot X-p-Q^*(m)$ and $w(m)=\Gh(1,-m)$. Then $\nabla_ml_m=X-B^{-1}m$ and a direct computation gives
+\[
+v\cdot\nabla_{(p,X)}l_m=(m+\beta)\cdot X-m\cdot b-2p=2l_m+(\beta-m)\cdot\nabla_ml_m .
+\]
+With $\dv v=4$ and an integration by parts in $m$,
+\begin{align*}
+\eta_P\dv v+v\cdot\nabla\eta_P&=\varkappa\int w\,\bigl[6(l_m)_++(\beta-m)\cdot\nabla_m(l_m)_+\bigr]\dd m\\
+&=\varkappa\int\bigl[8w+(m-\beta)\cdot\nabla_mw\bigr](l_m)_+\dd m=\varkappa\int\mathcal K(1,-m)\,(l_m)_+\dd m\ge0 ,
+\end{align*}
+because $(m-\beta)\cdot\nabla_mw(m)=(-m-m_0)\cdot(\nabla_q\Gh)(1,-m)$.
+
+So both limits in \eqref{id} are nonnegative and have sum zero. Hence $\int\mathcal K|\hat\sigma|^2=0$. The rational function $\mathcal K$ is not identically zero, since $\mathcal K(0,q)=6\Gh(0,q)>0$. So it is positive almost everywhere and $\hat\sigma=0$.
+\end{proof}
+
+\section{The set-up for a sequence of long inclusions}\label{sec:setup}
+Suppose that Theorem~\ref{main} is false for some $c_0$, $\Lambda$. Then there are inclusions $\Om_j$ that are not ellipsoids, with parameters $\kappa_j\in[c_0,1)$ and angles $\gamma_j$ that satisfy \eqref{angle}, whose matched ellipsoids $E_j$ satisfy $a_1/a_2\to\infty$ and $a_2/a_3\le\Lambda$. We scale so that $a_1=1$ and pass to subsequences whenever useful; in particular $\kappa_j\to\kappa\in[c_0,1]$ and $\gamma_j\to\gamma$, and \eqref{angle} holds in the limit. The index $j$ is often omitted. Let $\ax$ be the direction of the long axis, $x=(s,X)$ as before, $\eps=a_3\to0$, and
+\[
+E=\{s^2+\eps^{-2}X\cdot BX<1\},
+\]
+where the eigenvalues of $B$ lie in $[\Lambda^{-2},1]$; we may assume $B\to B_\infty$. By $C$ and $c_*$ we denote positive constants that depend only on $c_0$ and $\Lambda$ unless stated otherwise.
+
+\subsection{The scale $h$}
+Let $d(x)=1-|s|$, and let $E''$ be the ellipsoid confocal with $E$ whose squared semi-axes are $a_i^2-\frac12a_3^2$. For $h\in(0,\frac14]$ consider the statement
+\begin{equation}\label{Ph}
+E''\cap\{d>h\}\subset\Om\qquad\text{and}\qquad\Om\cap\{d>h\}\subset\{(s,X):(s,\tfrac12X)\in E\}.\tag{$P_h$}
+\end{equation}
+If $P_h$ holds, so does $P_{h'}$ for $h'>h$. Let $h_j$ be the infimum of all $h\in(0,\frac14]$ for which $P_h$ holds; $P_{h_j}$ then holds if $h_j>0$. If $P_{1/4}$ fails, we put $h_j=1$ and assume nothing about $\Om$. The aim of Sections \ref{sec:setup}--\ref{sec:dyadic} is the following.
+
+\begin{proposition}\label{scale}
+There is a constant $K\ge1$ with $h_j\le K\eps_j^2$ for all large $j$.
+\end{proposition}
+
+Suppose that this is false. For a subsequence $h_j/\eps_j^2\to\infty$, and either $h_j\to0$, or $h_j\to h_*\in(0,\frac14]$, or $h_j=1$ for all $j$. We use the unit of length $\eps\sqrt h$ and put
+\[
+N=\frac{\sqrt h}\eps\to\infty,\qquad\LL=\log N .
+\]
+From now on all lengths are measured in this unit, fields such as $\eta$, $\eta_E$ and $T\sigma$ in units of its square, and the coordinate $s$ is measured from one of the two end points of $E$, positive in the direction of $E$. We put $Y=s/N$. Distances from the end are $d=hY$ in the original unit, and
+\begin{equation}\label{E}
+E=\{X\cdot BX<Y(2-hY)\},\qquad 0<Y<2/h .
+\end{equation}
+Each of the two ends has its own coordinate $Y$. When we integrate over all $Y$ in the case $h\to0$, sums over both ends are understood; if $h$ is bounded below we use one coordinate for the whole body, and $\phi(Y)$ below stands for $\phi(Y)\phi(2/h-Y)$, statements about $Y\le2$ being understood at both ends. Constants may also depend on a bound for $|Y|$ where one is given, and on $h_*$ in the second case. In these units $\Om$ satisfies, by $P_h$, if $h\le\frac14$,
+\begin{equation}\label{wide}
+|X|\le C\sqrt Y\ \text{ on }\Om\cap\{1<Y\le1/h\},
+\end{equation}
+and similarly from the other end.
+
+\subsection{The test function}
+\begin{lemma}\label{test}
+There is $\mu$ as in Lemma~\ref{energy} with
+\[
+\tau=\mu-\theta\chi_E=-(1-\phi(Y))\theta\chi_E+O(N^{-2})\chi_{E\cap\{Y\le2\}},
+\]
+where $0\le\phi\le1$ is a fixed smooth function with $\phi=0$ for $Y\le1$ and $\phi=1$ for $Y\ge2$, if $h\le\frac14$; near the other end the formula is the same. If $h=1$, we take $\mu=0$ and $\tau=-\theta\chi_E$, which is the same formula with $\phi=0$.
+\end{lemma}
+\begin{proof}
+Let $h\le\frac14$. Let $P_1\ge0$ be the difference of the potentials $\frac1{4\pi|x|}*$ of the uniform unit masses on $E''$ and on $E$. By the classical formula for the potential of an ellipsoid with semi-axes $a_i$, and because the two are confocal,
+\[
+P_1(x)=\frac3{16\pi}\int_{\max(\lambda(x),-a_3^2/2)}^0\Bigl(1-\sum_i\frac{x_i^2}{a_i^2+t}\Bigr)\frac{\dd t}{\prod_i\sqrt{a_i^2+t}}\quad\text{in }E,\qquad P_1=0\ \text{outside }E,
+\]
+where $\lambda(x)$ is the largest zero of the bracket ($-\infty$ if $x=0$). In the range of integration the bracket is nonnegative. In $E$ the bracket is between $0$ and $1-x_1^2/a_1^2$. In the original unit this gives $0\le|E|P_1\le C\eps^2d$ and $|E||\pd_sP_1|\le C\eps^2$. Also $\Delta P_1=\chi_E/|E|-\chi_{E''}/|E''|$. Put
+\[
+\mu=\theta\phi\chi_E+\theta|E|\bigl(2\nabla\phi\cdot\nabla P_1+P_1\Delta\phi\bigr),\qquad\phi=\phi(d/h).
+\]
+Since $|\phi'|\le C/h$ and $|\phi''|\le C/h^2$ on $h\le d\le2h$, the second part is at most $C\eps^2/h=CN^{-2}$. Moreover $\mu=\theta|E|\Delta(\phi P_1)+\theta|E||E''|^{-1}\phi\chi_{E''}$. The function $\phi P_1\ge0$ is of class $C^{1,1}$ with compact support and $\Delta\eta\ge0$, so $\int\eta\Delta(\phi P_1)\ge0$; and $\eta=0$ on $E''\cap\{\phi>0\}\subset\Om$ by $P_h$. So $\int\eta\mu\ge0$. If $h=1$ there is nothing to prove.
+\end{proof}
+
+By Lemma~\ref{test}, $|\tau|\le C$, and $\tau$ is supported in $E\cap\{Y\le2\}$. This set has length at most $CN$ and bounded width, so by \eqref{Gb} $\|\tau\|^2\le CN\LL$, and \eqref{en} gives
+\begin{equation}\label{NL}
+\|\sigma\|^2+\int_\Om\eta_E\le\|\sigma\|\,\|\tau\|\le CN\LL .
+\end{equation}
+
+\subsection{The field of the ellipsoid}
+\begin{lemma}\label{etaE}
+{\rm(a)} With $S^*(m)=m\cdot B^{-1}m$ and $u=m\cdot X-Y$,
+\begin{equation}\label{slice}
+\eta_E=\frac{\theta}{4\pi\sqrt{\det B}}\int_{\R^2}N^2\Gh(1,-Nm)\,\frac{\bigl(2u+hu^2-S^*(m)\bigr)_+}{(1+hS^*(m))^{3/2}}\dd m ,
+\end{equation}
+and
+\begin{equation}\label{Gsl}
+\frac{c_*}{N^{-2}+|m|^2}\le N^2\Gh(1,-Nm)\le\frac{C}{N^{-2}+|m|^2}.
+\end{equation}
+{\rm(b)} $\eta_E\ge c_*|X|^2-C$ if $Y\le3$. {\rm(c)} $\eta_E\le C|X|^2$ and $X\cdot\nabla_X\eta_E\ge\eta_E$ if $0\le Y\le2/h$. {\rm(d)} For $\delta>0$ and $\delta\le Y\le2/h-\delta$, $|\pd_Y\eta_E|\le C_\delta(1+|X|)$.
+\end{lemma}
+\begin{proof}
+(a) By \cite[Lemma 2.1]{SongOR} and \eqref{match}, for an ellipsoid $E=\{x\cdot g^{-1}x<1\}$ centred at the origin
+\[
+\eta_E(x)=\frac{\theta\sqrt{\det g}}{8\pi}\int_{S^2}\frac{\Gh(\omega)}{(\omega\cdot g\omega)^{1/2}}\Bigl(\frac{(\omega\cdot x)^2}{\omega\cdot g\omega}-1\Bigr)_+\dd\omega .
+\]
+The integrand, extended as a homogeneous function of degree $-3$, may be integrated over the plane $\omega=(-1,Nm)$ instead of a hemisphere, with $\dd\omega$ replaced by $N^2\dd m$. Here the long semi-axis is $N/h$, $g=\operatorname{diag}((N/h)^2,B^{-1}/h)$, so $\omega\cdot g\omega=(N/h)^2(1+hS^*(m))$, and the axial coordinate relative to the centre is $-(N/h)(1-hY)$ in the direction of $\ax$, so $\omega\cdot x=(N/h)(1+hu)$. Inserting this gives \eqref{slice}. The bounds follow from \eqref{Gb}.
+
+(b) Let $t=|X|$, which we may assume to be large. Consider $m$ with $m\cdot X\ge\frac12|m|t$ and $|m|\ge12/t$; then $u\ge\frac14|m|t$ because $Y\le3$. If $ht^2\le C_1$, take a small $c'$ and the range $\frac12c't\le|m|\le c't$. For large $t$ it satisfies $|m|\ge12/t$ and $|m|\ge1/N$, and on it $S^*(m)\le u$ and $hS^*(m)\le C$. So it contributes at least $c_*\int|m|^{-2}|m|t\dd m\ge c_*t^2$. If $ht^2>C_1$ and $C_1$ is large, the range $h^{-1/2}\le|m|\le2h^{-1/2}$, on which $hu^2\ge t^2/16$ and $S^*(m)\le C/h\le t^2/32$, contributes at least $c_*t^2$.
+
+(c) By the symmetry of $E$ we may assume $Y\le1/h$. If $u>0$ and the bracket in \eqref{slice} is positive, then $u\le m\cdot X\le|m|t$ and $c_*|m|^2\le2|m|t+h|m|^2t^2$, so $|m|\le Ct$ or $ht^2\ge c_*$. In the first case the contribution is at most $C\int_{|m|\le Ct}|m|^{-2}(|m|t+h|m|^2t^2)(1+h|m|^2)^{-3/2}\dd m$. In both cases it is at most $C(t\min(t,h^{-1/2})+t^2)\le Ct^2$. If $u<0$, then $|u|>2/h$, $|m\cdot X|\ge|u|-Y\ge\frac12|u|$ and $2u+hu^2\le4h|m|^2t^2$, which again gives $Ct^2$. For the second claim, $X\cdot\nabla_X$ of the bracket is $(2+2hu)m\cdot X$, where the bracket is positive. If $u>0$, then $m\cdot X=u+Y\ge u$ and $(2+2hu)u\ge2u+hu^2$. If $u<-2/h$, let $u=-u'$; then $-m\cdot X=u'-Y\ge u'-2/h$ and
+\[
+(2hu'-2)\Bigl(u'-\frac2h\Bigr)=\frac2h(hu'-1)(hu'-2)\ge\frac1h\,hu'(hu'-2)=2u+hu^2 .
+\]
+
+(d) $\pd_Y$ of the bracket is $-(2+2hu)$. Where the bracket is positive, $|m\cdot X|\ge\delta$, so $|m|\ge\delta/t$, and as in (c) the integral of $|m|^{-2}(1+h|u|)(1+h|m|^2)^{-3/2}$ over $\{\delta/t\le|m|,\ |m|\le Ct\text{ or }ht^2\ge c_*\}$ is at most $C_\delta(1+t)$.
+\end{proof}
+
+\section{The logarithmic order}\label{sec:log}
+We continue with the assumption that Proposition~\ref{scale} is false.
+
+\subsection{Width}
+\begin{lemma}\label{width}
+$|X|\le C\sqrt\LL$ on $\Om\cap\{Y\le3\}$. If $\psi$ is smooth, $\psi=0$ for $Y\le Y_1$ and $\psi=1$ for $Y\ge Y_2$, where $Y_1<Y_2$ are bounded, and if $x$ has $Y(x)\le Y_1-\delta$ and $|X(x)|\le C\sqrt\LL$, then
+\begin{equation}\label{far}
+\Bigl|\int\psi\,\sigma(z)\,G(x-z)\dd z\Bigr|\le C,\qquad\Bigl|\int\psi\,\sigma(z)\,\nabla G(x-z)\dd z\Bigr|\le\frac CN,
+\end{equation}
+where $C$ depends on $\psi$ and $\delta>0$. The constant depends on $\psi$ only through bounds for $Y_1$, $Y_2$ and the derivatives of $\psi$. Both bounds also hold with $\psi=1$ for $Y\le Y_1$, $\psi=0$ for $Y\ge Y_2$ and $Y_2+\delta\le Y(x)\le C$. The first one also holds with $G(x-z)$ replaced by $1/|s(x)-s(z)|$.
+\end{lemma}
+\begin{proof}
+\emph{A crude bound.} Since $T(\theta\chi_E)>0$ and $T\chi_\Om>0$, we have $V<C_\Om$ in $\Om$, and $C_\Om=T(\theta\chi_E)(0)$. In the original unit $C_\Om\le C\eps^2\log(1/\eps)$. By \cite[Lemma 2.1]{SongOR} and \eqref{match}, if $E=\{x\cdot g^{-1}x<1\}$,
+\[
+A=\frac{\theta\sqrt{\det g}}{4\pi}\int_{S^2}\frac{\Gh(\omega)\,\omega\otimes\omega}{(\omega\cdot g\omega)^{3/2}}\dd\omega .
+\]
+Here $\sqrt{\det g}$ is comparable with $\eps^2$ and $\omega\cdot g\omega$ with $t^2+\eps^2$, where $t=\ax\cdot\omega$. As $\int_{-1}^1(t^2+\eps^2)^{-3/2}\dd t$ is comparable with $\eps^{-2}$ and $\int_{-1}^1t^2(t^2+\eps^2)^{-3/2}\dd t$ with $\log(1/\eps)$, the block $A_\perp$ of $A$ transversal to $\ax$ is at least $c_*I$, and $c_*\eps^2\log(1/\eps)\le A_{\ax\ax}\le C\eps^2\log(1/\eps)$. The off-diagonal block is at most $C\eps^2\log(1/\eps)$, because only the part of $\Gh$ that is odd under $\ax\cdot\omega\mapsto-\ax\cdot\omega$ contributes, and this part is $O(|t|)$. Completing the square in $s$ or in $X$ we get
+\begin{equation}\label{Vlow}
+V\ge c_*|X|^2\qquad\text{and}\qquad V\ge\tfrac12(1-o(1))A_{\ax\ax}s^2
+\end{equation}
+in the original unit, with $s$ measured from the centre. The end points of $E$ give $C_\Om-\frac12A_{\ax\ax}=T(\theta\chi_E)\ge0$, so that also $C_\Om\ge c_*\eps^2\log(1/\eps)$. From $V<C_\Om$ we get
+\begin{equation}\label{crude}
+|X|\le Ch^{-1/2}\sqrt{\log(1/\eps)},\qquad|s|\le CN/h\qquad\text{on }\Om .
+\end{equation}
+If $h=1$ this is the first claim, because then $\log(1/\eps)=\LL$. In general $\LL\le\log(1/\eps)$.
+
+\emph{Far fields.} Let first $x$ be any point with $Y(x)\le Y_1-\delta$, and suppose for the moment that $Y_1>1$ or $h=1$, or that the first claim is known. Then on the support of $\psi$ the set $\Om\cup E$ lies in $|X|\le\varrho(Y)$ where $\varrho(Y)=C\sqrt{\LL+|Y|}$ for $Y\le1/(2h)$, by \eqref{wide}, $\varrho$ is the constant in \eqref{crude} for $Y\ge1/h$, and $\log\varrho$ is interpolated linearly in between. (If $h=1$, $\varrho$ is the constant in \eqref{crude} everywhere.) If $x$ lies on the other side, the sources have $Y\le Y_2$, and the same formula holds. We use \eqref{dual} with $f(z)=\psi(Y)G(x-z)\lambda(z)$, where $\lambda=1$ for $|X|\le\varrho(Y)$ and $\lambda=0$ for $|X|\ge N(1+|Y|)$, with the logarithmic profile in $|X|$ in between. The logarithm of the ratio of the radii is at least $c_*\LL$. This is clear for $Y\le1/(2h)$, and for $Y\ge1/(2h)$ it is at least $\log\bigl(N/(h^{1/2}\sqrt{\log(1/\eps)})\bigr)-C=\log(1/\eps)-\frac12\log\log(1/\eps)-C$. On the support of $f$, $|G(x-z)|\le C/(N(1+|Y|))$, and the transversal integral of $|\nabla_X\lambda|^2$ is at most $C/\LL$, that of $\lambda^2$ over $\R^2$ at most $CN^2(1+|Y|)^2/\LL^2$. The longitudinal derivatives of $\psi G$ cost a factor $1/(N(1+|Y|))$; the same holds for the dependence of $\varrho$ on $Y$ where $Y\le1/(2h)$. For $1/(2h)\le Y\le1/h$ we have $|\varrho'/\varrho|\le Ch(1+\log\log(1/\eps))$, and the logarithm of the ratio of the radii is at least $c_*\log(1/\eps)$; this contributes at most $CN^{-1}h(1+\log\log(1/\eps))^2(\log(1/\eps))^{-2}\le C/(N\LL)$ to $\|\nabla f\|^2_{L^2}$. So
+\begin{equation}\label{farE}
+\|\nabla f\|^2_{L^2}\le\frac C\LL\int\frac{N\dd Y}{N^2(1+|Y|)^2}\le\frac C{N\LL},
+\end{equation}
+and $|\langle\sigma,f\rangle|\le C\sqrt{N\LL}/\sqrt{N\LL}=C$ by \eqref{NL}. For $\nabla G$ we gain a factor $1/N$. The kernel $1/|s(x)-s(z)|$ is treated in the same way.
+
+\emph{Width for $h\le\frac14$.} Let $x\in\Om$ with $Y(x)\le3$ and $t=|X|$. By \eqref{Ts} and Lemma~\ref{etaE}(b), $c_*t^2-C\le\eta_E(x)=T\sigma(x)$. We split $\sigma=(1-\psi)\sigma+\psi\sigma$ with $Y_1=4$, $Y_2=5$. The first part has $(1-\psi)\sigma\le\theta\chi_{E\cap\{Y\le5\}}$, a bounded density on a set of bounded width and length $5N$, so its potential is at most $C\LL$. The far field of the second part is at most $C$, as just shown; $|G(x-z)|\le C/(N(1+|Y|))$ holds for every position of $X(x)$. So $t^2\le C\LL$. With this the assumption made for the far fields is satisfied for all $Y_1$. For $\psi$ supported on the side of small $Y$ the proof is the same.
+\end{proof}
+
+\subsection{Line densities}
+Let $s_E(Y)$ and $s_\Om(Y)$ be the integrals of $\theta\chi_E$ and $\chi_\Om$ over the cross-section at $Y$, and $g=s_E-s_\Om$. By \eqref{E}
+\begin{equation}\label{sE}
+s_E(Y)=\frac{\pi\theta}{\sqrt{\det B}}\,Y(2-hY)\ \text{ for }0\le Y\le2/h,\qquad s_E=0\ \text{ otherwise}.
+\end{equation}
+
+\begin{lemma}\label{weak}
+For every bounded interval $I$, $\int_Is_\Om\dd Y\le C_I$. For a subsequence, $s_\Om$ converges weakly as a measure on bounded intervals, and the limit $g_\infty$ of $g$ is a function in $L^2(\R)$.
+\end{lemma}
+\begin{proof}
+Let $\zeta$ be smooth with compact support and use \eqref{dual} with $f=\zeta(Y)\lambda(X)$, where $\lambda=1$ for $|X|\le\varrho=C\sqrt{\LL}$, $\lambda=0$ for $|X|\ge\sqrt N$ and $\lambda$ is logarithmic in between, with $C$ depending on the support of $\zeta$. Then $\|\nabla f\|^2\le CN\LL^{-1}\|\zeta\|^2_{L^2}+C_\zeta N^{-1}N\LL^{-2}$ and $\langle\sigma,f\rangle=N\int g\zeta\dd Y$. By \eqref{NL}, $|\int g\zeta|\le C\|\zeta\|_{L^2}+o(1)$. Here $C$ does not depend on the support of $\zeta$, if $j$ is large, by \eqref{wide}, and by \eqref{crude} if $h=1$. A nonnegative $\zeta$ gives the first claim, and the rest follows.
+\end{proof}
+
+Let $k=\frac{2\kappa+\sin^2\gamma}{8\pi}$, so that $G(s\ax)=k/|s|$; $k\ge c_*$. If $\varrho_0$ is a fixed smooth function of $Y$ with compact support, or a Lipschitz function with compact support, and $\tilde\varrho$ a bounded density in $|X|\le C$ with line density $\varrho_0$, then for bounded $Y$ and $|X|\le C\sqrt\LL$, uniformly for bounded supports and Lipschitz constants,
+\begin{equation}\label{log}
+T\tilde\varrho=2k\LL\varrho_0(Y)+O(1+\log\LL).
+\end{equation}
+Indeed for $|s-s'|\ge1+|X|$ the kernel is $k/|s-s'|+O((1+|X|)/|s-s'|^2)$, and the part $|s-s'|\le1+|X|$ contributes $O(1+\log(1+|X|))$.
+
+\begin{lemma}\label{lim1}
+$\displaystyle\limsup\frac{\|\sigma\|^2+\int_\Om\eta_E}{N\LL}\le2k\int(1-\phi)s_E\,g_\infty\dd Y,$ where $s_E$ and $k$ are replaced by their limits.
+\end{lemma}
+\begin{proof}
+By \eqref{en} we need the limit of $-\langle\sigma,T\tau\rangle/(N\LL)$. By Lemma~\ref{test} and \eqref{log}, $T\tau=-2k\LL(1-\phi)s_E+O(1+\log\LL)$ for $|Y|\le b$, $|X|\le C\sqrt\LL$, and the total variation of $\sigma$ in $|Y|\le b$ is at most $C_bN$. So this part gives the right-hand side with the integral over $|Y|\le b$. For $|Y|>b$ we have $|T\tau|\le C/|Y|$ with corresponding bounds for the derivatives, and as in \eqref{farE} the contribution to $\langle\sigma,T\tau\rangle$ is at most $C\sqrt{N\LL}\,\bigl(N\LL^{-1}\int_{|Y|>b}Y^{-2}\dd Y\bigr)^{1/2}\le CNb^{-1/2}$.
+\end{proof}
+
+\subsection{Projections}
+Since $\Om$ is connected, its projection to the $Y$-axis is an open interval $I_j$. For a subsequence the end points converge in $[-\infty,\infty]$; let $I$ be the limiting interval. If $h\le\frac14$, then all $Y$ with $1<Y<2/h-1$ belong to $I_j$: by $P_h$ the part of the axis of $E''$ with $d>h$ lies in $\Om$, and $E''$ ends at $d\le\eps^2$, which is less than $h$. Outside $\overline I$ we have $g_\infty=s_E$ (the limit of $s_E$, here and below).
+
+Choose a measurable selection $Y\mapsto X(Y)$ with $x(Y)=(NY,X(Y))\in\Om$ for $Y\in I_j$; since $\Om$ is open, it may be taken locally constant outside a null set. For a line density $g$ let
+\begin{equation}\label{axis}
+\mathcal P_g(Y)=\int\frac{k\,g(Y')}{\sqrt{(Y-Y')^2+N^{-2}}}\dd Y' .
+\end{equation}
+
+\begin{lemma}\label{near}
+Let $\zeta$ be smooth with compact support in the interior of $I$. Then for large $j$
+\[
+\int\zeta(Y)\,T\sigma(x(Y))\dd Y=\int\zeta\,\mathcal P_g\dd Y+O\bigl((1+\log\LL)^2\bigr)=2k\LL\int g\zeta\dd Y+O\bigl((1+\log\LL)^2\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $[-b,b]$ contain a neighbourhood of the support of $\zeta$. The contributions of sources with $|Y'|\ge b$ to both sides are $O(1)$ by \eqref{far}. (We use a smooth partition of unity in $Y'$.) Now let $|Y'|\le b+1$, where the widths are at most $C\sqrt\LL$. Let $R_0=\sqrt\LL$.
+
+\emph{Sources with $|s-s'|\ge R_0$.} Replacing $G(x-z)$ by $G((s-s')\ax)=k/|s-s'|$ costs at most $C\sqrt\LL/|s-s'|^2$. For fixed $z$ the integral of this over $Y$ is at most $CN^{-1}$, and $\int_{|Y'|\le b+1}|\sigma|\dd z\le CN$. So the total error is $O(1)$. Similarly for the replacement of $|s-s'|$ by $\sqrt{(s-s')^2+1}$.
+
+\emph{Sources with $|s-s'|<R_0$.} We bound both sides separately. Let
+\[
+\mathcal M(Y)=1+\sup_{0<r\le1}\frac1r\int_{|Y'-Y|<r}s_\Om\dd Y' .
+\]
+For $1\le r\le N$ we have $\int_{|x-z|<r}|\sigma|\dd z\le C\min(r^3,r\mathcal M(Y))$, because $|\sigma|\le C$. Summing over dyadic $r\le C\sqrt\LL$,
+\[
+\int_{|s-s'|<R_0}\frac{|\sigma(z)|}{|x-z|}\dd z\le C\sum_r\min(r^2,\mathcal M)\le C\min\bigl(\LL,\mathcal M(1+\log\LL)\bigr)\le C(1+\log\LL)\min(\LL,\mathcal M).
+\]
+The maximal function has the weak type bound $|\{|Y|\le b:\mathcal M>\lambda\}|\le C_b/\lambda$. So
+\begin{equation}\label{maxf}
+\int_{-b}^b\min(\LL,\mathcal M)\dd Y\le C_b(1+\log\LL),
+\end{equation}
+which gives a contribution $O((1+\log\LL)^2)$. On the axis the average over $Y$ of $\int_{|s-s'|<R_0}|g(Y')|(1+|s-s'|^2)^{-1/2}\dd s'$ is at most $C(1+\log\LL)$, by Fubini's theorem. This proves the first equality. The second follows since the convolution of $\zeta$ with $k(Y^2+N^{-2})^{-1/2}$ is $2k\LL\zeta+O(1)$ for bounded $Y$; the part of $g$ with $|Y|>b$ contributes $O(1)$ by \eqref{far}.
+\end{proof}
+
+\begin{lemma}\label{tM}
+For $x\in\Om$ with $0\le Y\le\min(b,2/h)$ we have $|X|^2\le C_b\,\mathcal M(Y)$.
+\end{lemma}
+\begin{proof}
+Let $t=|X|\ge1$. By Lemma~\ref{etaE}(b),(c), and the symmetry of $E$ if $h$ is bounded below, $|\nabla_X\eta_E|\ge\eta_E/t\ge c_*t-C$. (For $3\le Y\le b$ (b) holds with constants depending on $b$, by the same proof.) By \eqref{Ts} $\nabla_X\eta_E(x)=\nabla_XT\sigma(x)$. In $\int\nabla G(x-z)\sigma(z)\dd z$ the part $|x-z|\le r$ is at most $Cr$, the part $r\le|x-z|\le N$ at most $C\mathcal M(Y)/r$ by dyadic summation. The rest is $O(1/N)$: where $|x-z|\ge N$ and $|Y(z)-Y|\le2$ the integral of $|\sigma||x-z|^{-2}$ is at most $CN\cdot N^{-2}$ by Lemma~\ref{weak}, and the remaining sources are treated with \eqref{far} on both sides and a smooth partition of unity. Take $r=\mathcal M(Y)^{1/2}$.
+\end{proof}
+
+\begin{lemma}\label{zero}
+$g_\infty=0$ almost everywhere on $I$. Consequently $g_\infty=\chi_{\R\setminus I}\,s_E$.
+\end{lemma}
+\begin{proof}
+Let $\zeta\ge0$ be smooth with compact support in the interior of $I$. By \eqref{Ts} $T\sigma(x(Y))=\eta_E(x(Y))\ge0$. If $\zeta$ is supported in $Y>0$ (and $Y<2/h$ if $h$ is bounded below), then by Lemmas \ref{etaE}(c), \ref{tM}, \ref{width} and \eqref{maxf} $\int\zeta\,\eta_E(x(Y))\dd Y\le C\int\zeta\min(\LL,\mathcal M)\dd Y\le C(1+\log\LL)$. By Lemma~\ref{near}, $\int g\zeta\to0$. If $\zeta$ is supported where $s_E=0$, then $g=-s_\Om\le0$, whereas Lemma~\ref{near} gives $2k\LL\int g\zeta\ge-C(1+\log\LL)^2$, so $\int g_\infty\zeta=0$.
+\end{proof}
+
+\begin{lemma}\label{conv}
+As $j\to\infty$, $\displaystyle\frac{\|\sigma\|^2}{N\LL}\to2k\int g_\infty^2\dd Y$ and $\displaystyle\frac1{N\LL}\int_\Om\eta_E\to0$. If $\tilde\sigma_\delta$ is the function $\pi^{-1}g_\delta(Y)\chi_{|X|<1}$, where $g_\delta$ are smooth functions with compact support and $g_\delta\to g_\infty$ in $L^2(\R)$ as $\delta\to0$, then $\displaystyle\lim_{\delta\to0}\limsup_{j\to\infty}\frac{\|\sigma-\tilde\sigma_\delta\|^2}{N\LL}=0$.
+\end{lemma}
+\begin{proof}
+Where $g_\infty\ne0$, we have $g_\infty=s_E$, and $\phi=0$: this is clear if $h=1$, and if $h\le\frac14$ then $\R\setminus I$ meets $\{s_E>0\}$ only in $Y\le1$ (and near the other end). So by Lemma~\ref{lim1} $\limsup(\|\sigma\|^2+\int_\Om\eta_E)/(N\LL)\le2k\int g_\infty^2$. By \eqref{log}, with the tails treated as in Lemma~\ref{lim1},
+$\langle\sigma,T\tilde\sigma_\delta\rangle/(N\LL)\to2k\int g_\infty g_\delta$ and $\|\tilde\sigma_\delta\|^2/(N\LL)\to2k\int g_\delta^2$. The inequality $\|\sigma\|^2\ge2\langle\sigma,T\tilde\sigma_\delta\rangle-\|\tilde\sigma_\delta\|^2$ gives $\liminf\|\sigma\|^2/(N\LL)\ge2k\int g_\infty^2$ as $\delta\to0$. As $\eta_E\ge0$, both claims follow, and $\limsup\|\sigma-\tilde\sigma_\delta\|^2/(N\LL)=2k\int(g_\infty-g_\delta)^2$.
+\end{proof}
+
+\begin{lemma}\label{length}
+If $h_j=1$ for all $j$, then $I$ has positive length and $I\subset[0,2]$.
+\end{lemma}
+\begin{proof}
+Use the original unit, in which $E$ has length $2$. At the end points of $E$ we have $0\le C_\Om-\frac12A_{\ax\ax}=T(\theta\chi_E)\le C\eps^2$, because the area of the cross-section at distance $d$ from the end is at most $C\eps^2d$. As $C_\Om\ge c_*\eps^2\log(1/\eps)$, we get $A_{\ax\ax}/C_\Om\to2$. So \eqref{Vlow} and $V<C_\Om$ give $|s|\le1+o(1)$ in $\Om$, with $s$ measured from the centre, which is the second claim. By Lemma~\ref{facts}(i) and the proof of Lemma~\ref{energy}, $\|\pd_s\chi_\Om\|^2=A_{\ax\ax}|\Om|$ and $\|\chi_\Om\|^2=\frac45C_\Om|\Om|$. Hence $\|\pd_s\chi_\Om\|^2/\|\chi_\Om\|^2\to\frac52$.
+
+Suppose that $\Om$ lies in a slab $\{s_0\le s\le s_0+\lambda\}$ with $\lambda\le1$. By \eqref{crude} we may assume $|X|\le\frac12$ in $\Om$. For $\varphi\in C_c^\infty(\R^3)$ let
+\[
+\Phi(s,X)=\lambda_1(X)\lambda_2(s)\int_{s_0}^s\varphi(s',X)\dd s',
+\]
+where $\lambda_1=1$ for $|X|\le\frac12$, $\lambda_1=0$ for $|X|\ge1$, $\lambda_2=1$ on $[s_0,s_0+\lambda]$, $\lambda_2=0$ outside $[s_0-\lambda,s_0+2\lambda]$ and $|\lambda_2'|\le C/\lambda$. Then $\pd_s\Phi=\varphi$ on $\Om$. The $L^2$ norm of $\varphi$ over $Z=[s_0-\lambda,s_0+2\lambda]\times\{|X|\le1\}$ is at most $|Z|^{1/3}\|\varphi\|_{L^6}\le C\lambda^{1/3}\|\nabla\varphi\|_{L^2}$, so $\|\nabla\Phi\|_{L^2}\le C(\|\varphi\|_{L^2(Z)}+\lambda\|\nabla\varphi\|_{L^2})\le C\lambda^{1/3}\|\nabla\varphi\|_{L^2}$. Hence $|\int_\Om\varphi|=|\langle\pd_s\chi_\Om,\Phi\rangle|\le C\lambda^{1/3}\|\pd_s\chi_\Om\|\|\nabla\varphi\|_{L^2}$, that is, $\|\chi_\Om\|\le C\lambda^{1/3}\|\pd_s\chi_\Om\|$. So $\lambda\ge c_*$.
+\end{proof}
+
+\begin{lemma}\label{noend}
+$g_\infty=0$. Hence $\|\sigma\|^2=o(N\LL)$, and $I$ contains $\{Y:s_E(Y)>0\}$.
+\end{lemma}
+\begin{proof}
+The interval $I$ has positive length and meets $\{s_E>0\}=(0,2/h)$, by Lemma~\ref{length} if $h=1$, and because it contains $(1,2/h-1)$ otherwise. So if $I$ does not contain $\{s_E>0\}$, it has an end point $y_0$ with $s_E(y_0)>0$. By symmetry let it be the lower one, so $y_0>0$. Let $\phi_1$ be a smooth function with compact support, $\phi_1=1$ on $[-1,y_0+\delta_1]$ and $\phi_1=0$ for $Y\le-2$ and for $Y\ge y_0+2\delta_1$, with a fixed $\delta_1>0$ so small that $[y_0,y_0+2\delta_1]\subset\overline I$ and $y_0+2\delta_1<2/h$. Let $v=\phi_1(Y)\lambda(X/N)\ax$ with a cut-off function $\lambda$, $\lambda=1$ near $0$. Since $\eta=0$ and $\nabla\eta=0$ on $\Om$, $\int_\Om\dv(\eta v)=0$, that is
+\begin{equation}\label{noend1}
+\int_\Om\dv(vT\sigma)=\int_\Om\dv(v\eta_E).
+\end{equation}
+
+\emph{Right-hand side.} On $\Om\cap\operatorname{supp}v$ we have $Y\ge y_0-o(1)$. By Lemma~\ref{etaE}(b),(d) $N|\dv(v\eta_E)|\le C(\eta_E+1+|X|)\le C(1+\eta_E)$ there. So $N$ times the right-hand side is at most $C(N+\int_\Om\eta_E)=o(N\LL)$ by Lemmas \ref{weak} and \ref{conv}.
+
+\emph{Left-hand side.} It equals $\theta\int_E\dv(vT\sigma)-\BB_v[\sigma]$. We have $m(v)\le C/N$, with $x_0$ the end point of $E$, so by Lemma~\ref{comm} the form $N\BB_v/(N\LL)$ is bounded with respect to $\|\cdot\|^2/(N\LL)$, and by Lemma~\ref{conv} its value at $\sigma$ has the same limit as its value at $\tilde\sigma_\delta$, when first $j\to\infty$ and then $\delta\to0$. For $\tilde\sigma_\delta$ the kernel in \eqref{B} is, up to terms that contribute $O(N)$ in total, $\frac1N\bigl(2\phi_1'(Y)-\phi_1'(Y)\bigr)\frac k{|s-s'|}$ for $1\le|s-s'|\le N$, so
+\[
+\frac{N\BB_v[\tilde\sigma_\delta]}{N\LL}\longrightarrow\frac12\cdot2k\int\phi_1'\,g_\delta^2\dd Y,\qquad\text{and}\qquad\frac{N\BB_v[\sigma]}{N\LL}\longrightarrow k\int\phi_1'\,g_\infty^2\dd Y=0,
+\]
+because $g_\infty=0$ on $I$ and for $Y<0$, and $\phi_1'=0$ on $[0,y_0]$.
+
+By the divergence theorem $N\theta\int_E\dv(vT\sigma)=\int T\sigma\dd\varpi$ with the measure $\varpi=N\theta\phi_1\,\ax\cdot n\dd S$ on $\pd E$. Its line density is $-\phi_1s_E'(Y)$, which is bounded. The potential $T|\varpi|$ at a point of $\pd E$ with coordinate $Y$ is at most $C(\LL+\log^+(1/Y))$, since the cross-section at $Y$ has radius at least $c_*\sqrt Y$; so $\|\varpi\|^2\le CN\LL$. Hence $\varpi$ may be paired with $T\tilde\sigma_\delta$ instead of $T\sigma$, with an error that is $o(N\LL)$ in the limit considered. By \eqref{log}
+\[
+\frac1{N\LL}\int T\tilde\sigma_\delta\dd\varpi\longrightarrow-2k\int\phi_1s_E'g_\delta\dd Y\longrightarrow-2k\int_0^{y_0}s_E's_E\dd Y=-k\,s_E(y_0)^2\qquad(\delta\to0).
+\]
+Dividing $N$ times \eqref{noend1} by $N\LL$ we obtain $-k\,s_E(y_0)^2=0$, a contradiction. So $I\supset\{s_E>0\}$, and $g_\infty=0$ by Lemma~\ref{zero}. The rest is Lemma~\ref{conv}.
+\end{proof}
+
+\section{Down to the width}\label{sec:dyadic}
+Let $\mathcal J=[\frac14,\frac74]$. By \eqref{sE}, $c_*\le s_E\le C$ on $[\frac18,\frac{15}8]$. By Lemma~\ref{noend}, $\Om$ has points at all heights $Y\in[\frac18,\frac{15}8]$ if $j$ is large, and $g\to0$ weakly as a measure on bounded intervals.
+
+Fix a smooth even function $\zeta\ge0$ with support in $[-1,1]$, $\zeta\ge c_*$ on $[-\frac12,\frac12]$ and $\int\zeta=1$. For $Y_1\in\R$ and $r>0$ let
+\[
+g_r(Y_1)=\frac1r\int g(Y)\,\zeta\Bigl(\frac{Y-Y_1}r\Bigr)\dd Y,\qquad\Phi_r(Y_1)=\int_r^{r_0}g_{r'}(Y_1)\frac{\dd r'}{r'},\qquad x_r=\log(rN).
+\]
+Here $r_0=2^{-10}$. We also use $a_r(Y_1)=\frac1r\int_{|Y-Y_1|<r}s_\Om$.
+
+\begin{proposition}\label{ind}
+There are constants $C$ and $x_*\geq 1$ such that for all large $j$, all $Y_1\in\mathcal J^+=[\frac15,\frac95]$ and all $r\le r_0$ with $x_r\ge x_*$
+\[
+|\Phi_r(Y_1)|\le C(1+\log x_r)^2,\qquad|g_r(Y_1)|\le\frac{C(1+\log x_r)^2}{x_r},\qquad a_r(Y_1)\le C,
+\]
+and $|X|^2\le Cx_r$ on $\Om\cap\{|Y-Y_1|<r\}$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal J_r$ be the $8r$-neighbourhood of $\mathcal J^+$. All windows used below lie in $[\frac18,\frac{15}8]$. We prove the bounds, with constants $C_1$ for $\Phi$ and $a_*$ for $a_r$, for $Y_1\in\mathcal J_r$, by descending over $r=2^{-i}r_0$; intermediate values of $r$ are included in each step. Since $\zeta\ge c_*$ on $[-\frac12,\frac12]$ we have $a_{r/2}\le C_2(\sup s_E+|g_r|)$. Let $a_*=(2C_2+4)(\sup s_E+1)$. For $\frac14r_0\le r\le8r_0$ and large $j$ we have $a_r\le a_*$, uniformly in $Y_1$ and $r$: $s_\Om$ converges weakly to the limit of $s_E$, and the windows can be compared with finitely many fixed intervals. In the following $C$ denotes constants that may depend on $a_*$ but not on $C_1$.
+
+Suppose the bounds hold for all $r'$ with $2r\le r'\le r_0$ (no assumption if $2r>r_0$), and all $Y_1'\in\mathcal J_{r'}$. Let $Y_1\in\mathcal J_r$.
+
+\emph{Step 1: width.} Let $x\in\Om$ with $|Y-Y_1|<r$ and $t=|X|$. By Lemma~\ref{etaE}(b), $c_*t^2-C\le T\sigma(x)$. The sources with $|Y'-Y_1|\le2r$ contribute at most $T(\theta\chi_{E\cap\{|Y'-Y_1|\le2r\}})\le C(1+x_r)$. Those with $|Y'-Y_1|\ge4r_0$ contribute $O(1)$ by \eqref{far}, uniformly in $Y_1$ (with a smooth cut-off; the distance in $Y$ is at least $3r_0$). For the others, at distance about $r'N$ with $2r\le r'\le4r_0$, we replace $G(x-z)$ by $k/|s_1-s'|$, $s_1=NY_1$. The error is at most $\sum_{r'}C\,a_{r'}\bigl(\frac r{r'}+\frac{t+\sqrt{x_{r'}}}{r'N}\bigr)\le C(1+te^{-x_r})$, because $|X|\le C'\sqrt{x_{r'}}$ for these sources by the induction hypothesis, and by Lemma~\ref{width} if $r'\ge\frac12r_0$ (the constant $C'$, which may depend on $C_1$, only enters through $C'\sqrt{x_{r'}}e^{-x_{r'}}\le1$, which holds if $x_*$ is large). What remains is $k\int_{2r\le|Y'-Y_1|\le4r_0}g(Y')|Y'-Y_1|^{-1}\dd Y'$, which differs from $2k\Phi_{2r}(Y_1)$ by at most $C$, see \eqref{phiker} below ($\Phi_{2r}:=0$ if $2r>r_0$; the part with $|Y'-Y_1|\ge r_0$ is $O(1)$). So
+\begin{equation}\label{tb}
+t^2\le\hat x_r:=C\bigl(x_r+C_1(1+\log x_r)^2\bigr).
+\end{equation}
+
+\emph{A kernel.} Since $\zeta$ is even with integral $1$,
+\begin{equation}\label{phiker}
+\int_r^{r_0}\frac1{r'}\zeta\Bigl(\frac y{r'}\Bigr)\frac{\dd r'}{r'}=\frac1{|y|}\int_{|y|/r_0}^{|y|/r}\zeta(w)\dd w=
+\begin{cases}0,&|y|\ge r_0,\\\frac1{2|y|}+O(1/r_0),&r\le|y|\le r_0,\\ O(1/r),&|y|\le r.\end{cases}
+\end{equation}
+
+\emph{Step 2: average width.} As in Lemma~\ref{tM}, $c_*t-C\le|\nabla_XT\sigma(x)|$ for $x\in\Om$ with $|Y-Y_1|<r$. Let $\mathcal M_{2r}(Y)=1+\sup_{\rho\le2r}\rho^{-1}\int_{|Y'-Y|<\rho}s_\Om$. The sources at distance at most $rN$ contribute at most $C\mathcal M_{2r}(Y)^{1/2}$, and the others at most $C\sum_{r\le r'\le4r_0}(1+a_{2r'})/(r'N)+C/N\le C$. So $t^2\le C\mathcal M_{2r}(Y)$. The weak type bound on the window $|Y-Y_1|<r$, where $a_{4r}\le C$, gives together with \eqref{tb}
+\begin{equation}\label{avg}
+\frac1r\int_{|Y-Y_1|<r}\sup_{x\in\Om,\,Y(x)=Y}|X|^2\dd Y\le\frac Cr\int_{|Y-Y_1|<r}\min(\mathcal M_{2r},\hat x_r)\dd Y\le C(1+\log\hat x_r).
+\end{equation}
+
+\emph{Step 3: averages over the window.} We claim that
+\begin{equation}\label{win}
+\frac1r\int\zeta\Bigl(\frac{Y-Y_1}r\Bigr)T\sigma(x(Y))\dd Y=2k\bigl[x_rg_r(Y_1)+\Phi_r(Y_1)\bigr]+O\bigl((1+\log\hat x_r)^2\bigr).
+\end{equation}
+First, the left-hand side equals the same average of $\mathcal P_g$, see \eqref{axis}, up to the error stated. This is the proof of Lemma~\ref{near} with the following changes. Sources with $|Y'-Y_1|\ge4r_0$ contribute $O(1)$ to both sides. For sources with $2r\le|Y'-Y_1|\le4r_0$ the replacement of $G$ by its value on the axis costs at most $\sum_{r'\ge2r}Ca_{r'}\sqrt{\hat x_{r'}}/(r'N)\le C$ if $x_*$ is large. For $|Y'-Y_1|\le2r$ put $R_0=\sqrt{\hat x_r}$, which is less than $rN=e^{x_r}$. Sources with $|s-s'|\ge R_0$ cost, after averaging over $Y$, at most $\frac1{rN}\cdot\sqrt{\hat x_r}\cdot\frac C{R_0}\int_{|Y'-Y_1|\le2r}|\sigma|\dd z\le C$. For $|s-s'|\le R_0$ both sides are bounded separately by $C(1+\log\hat x_r)\min(\hat x_r,\mathcal M_{2r}(Y))$ and by Fubini's theorem, as before, and their averages are at most $C(1+\log\hat x_r)^2$ by \eqref{avg}.
+
+Secondly, the average of $\mathcal P_g$ is $\int g(Y')\mathcal G_r(Y'-Y_1)\dd Y'$, where $\mathcal G_r$ is the convolution of $r^{-1}\zeta(\cdot/r)$ with $k(y^2+N^{-2})^{-1/2}$. For $|y|\ge2r$, $\mathcal G_r(y)=k/|y|+O(r^2/|y|^3)$, because $\zeta$ is even. For $|y|\le2r$, $\mathcal G_r(y)=2kx_r\,r^{-1}\zeta(y/r)+O(1/r)$. Comparing with \eqref{phiker} we see that
+\[
+\mathcal G_r(y)-2kx_r\frac1r\zeta\Bigl(\frac yr\Bigr)-2k\int_r^{r_0}\frac1{r'}\zeta\Bigl(\frac y{r'}\Bigr)\frac{\dd r'}{r'}=
+\begin{cases}O(1/r),&|y|\le2r,\\O(r^2/|y|^3+1/r_0),&2r\le|y|\le4r_0 .\end{cases}
+\]
+The integral of $|g|\le s_E+s_\Om$ over $|Y'-Y_1|\le4r_0$ against this is at most $C$, by the bounds on $a_{r'}$ for $r'\ge2r$. This proves \eqref{win}.
+
+\emph{Step 4: conclusion.} On $\Om$ we have $T\sigma=\eta_E$ and $0\le\eta_E\le C|X|^2$. So the left-hand side of \eqref{win} lies between $0$ and $C(1+\log\hat x_r)$ by \eqref{avg}. Hence
+\begin{equation}\label{ode}
+x_rg_r+\Phi_r=:\mathcal E_r,\qquad|\mathcal E_r|\le C(1+\log\hat x_r)^2\le C(1+\log C_1)^2(1+\log x_r)^2 .
+\end{equation}
+The same holds for all larger $r'\le r_0$ with $Y_1$ fixed. As a function of $x=x_r$, $\Phi$ satisfies $\dd\Phi/\dd x=-g$, so $\frac{\dd}{\dd x}(\Phi/x)=-(xg+\Phi)/x^2=-\mathcal E/x^2$. Since $\Phi_{r_0}=0$,
+\[
+|\Phi_r|=x_r\Bigl|\int_{x_r}^{x_{r_0}}\frac{\mathcal E(y)}{y^2}\dd y\Bigr|\le C(1+\log C_1)^2\,x_r\int_{x_r}^\infty\frac{(1+\log y)^2}{y^2}\dd y\le C_3(1+\log C_1)^2(1+\log x_r)^2 .
+\]
+The constant $C_3$ does not depend on $C_1$ or on the number of steps. We choose $C_1$ with $C_3(1+\log C_1)^2\le C_1$, so the bound for $\Phi_r$ is reproduced. Then \eqref{ode} gives $|g_r|\le C(1+\log x_r)^2/x_r$. If $x_*$ is large, this is at most $1$, and $a_{r/2}\le a_*$. The bounds of the next step are thus available, and \eqref{tb} is the last claim.
+\end{proof}
+
+\subsection{Limits at the scale of the width}
+\begin{lemma}\label{blow}
+Let $x_j=(NY_j,0)$ with $Y_j\in\mathcal J$, $Y_j\to Y_\infty$. For a subsequence, the translates $E_j-x_j$ converge locally to $\R\times\Sigma$ with $\Sigma=\{X\cdot B_\infty X<Y_\infty(2-hY_\infty)\}$ (with the limit of $h$), $\theta_j\to1$, $\sigma_j(\cdot+x_j)\to0$ in $L^1_{\rm loc}$, $T\sigma_j(\cdot+x_j)\to0$ and $\eta_j(\cdot+x_j)\to\bar\eta_E$ locally uniformly, where $\bar\eta_E$ is the limit of $\eta_{E_j}(\cdot+x_j)$. It depends only on $X$, vanishes on $\overline\Sigma$ and is positive outside.
+\end{lemma}
+\begin{proof}
+We write again $\Om_j$, $\eta_j$ etc.\ for the translates, and $s$ for the axial coordinate relative to $x_j$.
+
+\emph{Step 1: compactness.} We use Proposition~\ref{ind} with $Y_1\in\mathcal J^+$ close to $Y_j$. For $R\ge R_*=e^{x_*}$ with $R\le r_0N$ and fixed $R_1$, $\int_{|s-s_0|<R}|\sigma_j|\le CR$ for all $|s_0|\le R_1$ and large $j$, and $|X|\le C\sqrt{\log R}$ on $\Om_j\cap\{|s|<R\}$. The sources with $|s|\ge r_0N$ contribute $O(1/N)$ to $\nabla T\sigma_j$ by \eqref{far}, applied on both sides, and the absolute integral of $|x-z|^{-2}|\sigma_j(z)|$ over $R\le|s(z)|\le r_0N$ is at most $C/R$. So $\nabla T\sigma_j$ is locally bounded and equicontinuous. At points of $\Om_j$ in $|s|\le R_*$ we have $T\sigma_j=\eta_E$, which is bounded. So $T\sigma_j$ is locally bounded. It is also bounded in $W^{2,p}_{\rm loc}$ for $p<\infty$: for the sources in a bounded region by the Calder\'on--Zygmund estimate, for those at distance about $R\le r_0N$ by $CR\cdot R^{-3}$, and the integral of $|x-z|^{-3}|\sigma_j(z)|$ over $|s(z)|\ge r_0N$ tends to zero by Lemma~\ref{width}, \eqref{wide}, \eqref{crude} and Lemma~\ref{weak}. For a subsequence $T\sigma_j$ and $\eta_j=\eta_{E_j}-T\sigma_j$ converge in $C^1_{\rm loc}$. The convergence of $\eta_{E_j}$ follows from \eqref{slice} by dominated convergence: for bounded $X$ and $Y$ near $Y_\infty$ the bracket vanishes for $|m|\le c$ with some $c>0$, and for large $|m|$ the integrand is at most $C|m|^{-3}$, or zero if $h\to0$. Let $\eta_\infty$ be the limit of $\eta_j$ and let $\chi_{\Om_j}\to\chi_*$ weakly-$*$ in $L^\infty$, $0\le\chi_*\le1$. From \eqref{lap}, $\Delta\eta_\infty\ge\kappa(1-\chi_*)$. As $\eta_j=0$ and $\nabla\eta_j=0$ on $\Om_j$, we get $\eta_\infty=0$ and $\nabla\eta_\infty=0$ a.e.\ on $\{\chi_*>0\}$, hence $\Delta\eta_\infty=0$ a.e.\ there. So $\chi_*=1$ on $\{\chi_*>0\}$: $\chi_*$ is the characteristic function of a set $\Om_\infty$, and $\chi_{\Om_j}\to\chi_{\Om_\infty}$ in $L^1_{\rm loc}$. Let $\theta_j\to\theta_\infty$ and $\sigma_\infty=\theta_\infty\chi_{\R\times\Sigma}-\chi_{\Om_\infty}$.
+
+The functions $w_j$ of Lemma~\ref{facts}(iii) are bounded in $W^{1,p}_{\rm loc}$ for $p<\infty$: they vanish at points of $\Om_j$ in $|s|\le R_*$, $|\nabla l_j|\le1$, and $D^2U_j$ is bounded in $L^p_{\rm loc}$ as in the case of $D^2T\sigma_j$. So $w_j\to w_\infty$ locally uniformly for a subsequence, $w_\infty=0$ a.e.\ on $\Om_\infty$ and $\pd_ew_\infty\le0$.
+
+\emph{Step 2: the limit is a cylinder.} Let $\nu=\pd_s\sigma_\infty=-\pd_s\chi_{\Om_\infty}$ and $\psi=\pd_sG*\sigma_\infty=\lim\pd_sT\sigma_j$. By Lemma~\ref{etaE}(d), $\pd_s\eta_{E_j}=N^{-1}\pd_Y\eta_{E_j}\to0$, so $\psi=-\pd_s\eta_\infty$, which vanishes a.e.\ on $\Om_\infty$. Let $\varphi$ be a smooth function of $s$, $\varphi=1$ for $|s|\le R$, $\varphi=0$ for $|s|\ge2R$, $|\varphi^{(i)}|\le CR^{-i}$. Since $\varphi(x)\varphi(z)=\frac12(\varphi(x)^2+\varphi(z)^2)-\frac12(\varphi(x)-\varphi(z))^2$,
+\[
+\|\varphi\nu\|^2=\langle\nu,\varphi^2\psi\rangle-\frac12\iint(\varphi(x)-\varphi(z))^2G(x-z)\,\nu(x)\nu(z)\dd x\dd z .
+\]
+This holds for the mollification $\sigma_\infty^\epsilon$ of $\sigma_\infty$ in $s$, with $\nu^\epsilon$ and $\psi^\epsilon$. As $\epsilon\to0$, the first term $-\int\sigma^\epsilon_\infty\pd_s(\varphi^2\psi^\epsilon)$ tends to $-\int\sigma_\infty\pd_s(\varphi^2\psi)=\int_{\Om_\infty}\pd_s(\varphi^2\psi)=0$, because $\psi\in W^{1,2}_{\rm loc}$ vanishes a.e.\ on $\Om_\infty$, and so does $\pd_s\psi$. The bound for the second term that follows is uniform in $\epsilon$, and the norm is lower semicontinuous. In the second term we integrate by parts in both variables. The kernel $\pd_s\pd_{s'}[(\varphi(x)-\varphi(z))^2G(x-z)]$ vanishes unless $|s|\le2R$ or $|s'|\le2R$. We need it only for $x$, $z$ in the support of $\sigma_\infty^\epsilon$, where $|X|\le C\sqrt{\log(2+|s|)}$, so that $|s-s'|\ge\frac12|x-z|$ if $|x-z|\ge R$ and $R$ is large. There it is at most $CR^{-2}|x-z|^{-1}$ for $|x-z|\le R$ and at most $C(|x-z|^{-3}+R^{-1}|x-z|^{-2})$ for $|x-z|\ge R$. Since $\int_{|s-s_0|<r}|\sigma_\infty|\le Cr$ for $r\ge R_*$ and all $s_0$, and $|\sigma_\infty|\le C$, the second term is at most
+\[
+C\,R\,\Bigl(R^{-2}\log R+\sum_{r\ge R}r\,(r^{-3}+R^{-1}r^{-2})\Bigr)\le\frac{C\log R}R ,
+\]
+where the sum is over dyadic $r$. Letting $R\to\infty$ we get $\nu=0$. So $\Om_\infty=\R\times D$ up to a null set, with a bounded measurable $D\subset\R^2$.
+
+\emph{Step 3: the area.} By Proposition~\ref{ind}, for every $R\ge R_*$ the average of the line density of $\sigma_\infty$ over windows of length $R$ is at most $C(1+\log\log R)^2/\log R$. The line density is constant, so it is zero: $|D|=\theta_\infty|\Sigma|>0$.
+
+\emph{Step 4: $D$ is a closed set with the properties required in Lemma~\ref{plane}.} Since $\pd_sG*\sigma_\infty=0$, $\eta_\infty$ depends only on $X$. Let $X_0\in D$ be a point of density at which $\eta_\infty$, a function in $W^{2,p}_{\rm loc}$, $p>2$, has a second order Taylor expansion, with vanishing second derivatives; almost every point of $D$ is of this kind. Then $\max_{B_r(X_0)}\eta_\infty=o(r^2)$. If for some small $r$ the ball $B_{r/2}((0,X_0))$ met $\pd\Om_j$ for infinitely many $j$, then Lemma~\ref{facts}(iv) would give $\max_{\overline{B_r}}\eta_\infty\ge\kappa r^2/32$. So for some $r$ this ball lies in $\Om_j$ for all large $j$, or in the complement for infinitely many $j$; the latter is impossible by the choice of $X_0$. Hence $D$ agrees up to a null set with an open set $D^\circ$. On its closure $\eta_\infty=0$ and $\nabla\eta_\infty=0$, so by $\Delta\eta_\infty\ge\kappa(1-\chi_D)$ the closure has no additional area. We may therefore replace $D$ by $\overline{D^\circ}$, which is the closure of its interior.
+
+By definition $\eta_j=T\chi_{\Om_j}+V_j-C_{\Om_j}$, and since second derivatives of $T\chi_{\Om_j}$ converge as distributions to those of the potential of $\R\times D$, plus constants,
+\[
+\eta_\infty=-\kappa U_D-\sin^2\!\gamma\,\pd_{11}H_D+q
+\]
+with a quadratic polynomial $q$. In the same way $w_\infty=\sin\gamma\,\pd_1U_D-l'$ with an affine function $l'$; it is independent of $s$, because $\pd_sw_\infty$ is a constant that vanishes a.e.\ on $\Om_\infty$. If $\sin\gamma\ne0$, then $\omega=w_\infty/\sin\gamma$ satisfies $\pd_1\omega=\pd_ew_\infty/\sin^2\!\gamma\le0$. If $\sin\gamma=0$, then $\pd_ew_\infty=\pm\pd_sw_\infty=0$ and $\Delta\eta_\infty=\kappa(1-\chi_D)$. By Lemma~\ref{plane}, $D$ is a solid ellipse.
+
+\emph{Step 5: $D=\Sigma$.} Let $T_\perp$ denote the planar operator with symbol $\Gh_\perp(q)=(\kappa|q|^2+\sin^2\!\gamma\,q_1^2)/|q|^4$; gradients of $T_\perp\chi_D$ are well defined. For an ellipse $\{(X-X_0)\cdot g^{-1}(X-X_0)<1\}$ and a density $\vartheta$ the gradient of the potential inside is $-A_g(X-X_0)$, with
+\[
+\begin{gathered}
+A_g=k_2\,\vartheta\sqrt{\det g}\int_{S^1}\frac{\Gh_\perp(\omega)\,\omega\otimes\omega}{\omega\cdot g\omega}\dd\omega=k_2\,\vartheta\sqrt{\det g}\,\nabla\mathcal F(g),\\
+\mathcal F(g)=\int_{S^1}\Gh_\perp(\omega)\log(\omega\cdot g\omega)\dd\omega ,
+\end{gathered}
+\]
+where $k_2>0$ is a constant. (By Plancherel's theorem the average over the ellipse of the second derivatives, which are constant inside, is the integral of $\Gh_\perp(q)\,q\otimes q$ against the squared modulus of the transform of the characteristic function, a function of $q\cdot gq$ only.) Both $\eta_\infty$ on $D$ and $\bar\eta_E$ on $\Sigma$ vanish, and both contain the same quadratic form, the limit of $V_j$. So $A_g$ is the same for $D$ with density $1$ and for $\Sigma$ with density $\theta_\infty$. It is invariant under $g\mapsto\lambda g$. We may choose the multiples such that $\vartheta\sqrt{\det g}=1$ in both cases, and then $\nabla\mathcal F(g)$ is the same. The second derivative of $\mathcal F$ in the direction of a symmetric matrix $H\ne0$ is $-\int\Gh_\perp(\omega)(\omega\cdot H\omega)^2(\omega\cdot g\omega)^{-2}\dd\omega<0$, because $\Gh_\perp>0$. As $\mathcal F$ is strictly concave, the two matrices are equal. So $D$ and $\Sigma$ are homothetic; inserting this in the formula for $A_g$ gives $\theta_\infty=1$, and $|D|=|\Sigma|$ shows that they are translates. Finally, for $X\in D$,
+\[
+0=\nabla\eta_\infty=\nabla\bar\eta_E-\nabla T_\perp(\chi_\Sigma-\chi_D)=A_gX-A_g(X-X_D),
+\]
+where $X_D$ is the centre of $D$. Here we used two facts. First, $\nabla T\sigma_j\to\nabla T_\perp(\chi_\Sigma-\chi_D)$, because by Step 1 the sources with $|s|\ge R$ contribute at most $C/R+C/N$. Secondly, $\nabla\bar\eta_E=\nabla T_\perp\chi_\Sigma+A_gX$ in $\R^2$: the second derivatives of both sides' potentials agree, so the two sides differ by a constant vector, and both vanish at $X=0$, the right-hand side by symmetry. So $X_D=0$ and $D=\overline\Sigma$.
+
+\emph{Step 6.} So $\sigma_\infty=0$, and $\nabla T\sigma_j\to0$ locally uniformly. At points of $\Om_j\cap E_j$, a set that has positive measure in $|s|\le1$ for large $j$, $T\sigma_j=\eta_{E_j}-\eta_j=0$. So $T\sigma_j\to0$. That $\bar\eta_E>0$ outside $\overline\Sigma$ follows from the limit of \eqref{slice}, since for $X\notin\overline\Sigma$ the bracket is positive if $m$ is a suitable multiple of $B_\infty X$. Every subsequence has a further subsequence with these limits.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{scale}]
+We show that for large $j$ both inclusions of $P_h$ hold at all heights $Y\in\mathcal J$, at both ends. If $h_j\le\frac14$, this and $P_{h_j}$ imply $P_{h_j/2}$, against the choice of $h_j$. If $h_j=1$, it implies $P_{1/4}$, against the assumption. Suppose that there are infinitely many $j$ with points $z_j$ at heights $Y_j\in\mathcal J$ that violate one of the inclusions, and apply Lemma~\ref{blow} with these $Y_j$.
+
+If $z_j\in E''_j\setminus\Om_j$, then in the coordinates of the lemma $z_j$ stays in a compact subset of $\R\times\Sigma$, because the section of $E''$ at $Y$ is, up to $o(1)$, the section of $E$ reduced in each principal direction by a fixed factor less than $1$. (In the original unit the squared semi-axes of the section are $(a_i^2-\frac12a_3^2)(1-s^2/(1-\frac12a_3^2))$.) So a ball of fixed radius about $z_j$ lies in $\R\times\Sigma$, and $\eta_j\to0$ uniformly in it. By Lemma~\ref{facts}(iv) the ball of half the radius does not meet $\pd\Om_j$ if $j$ is large. So it lies in the complement of $\Om_j$, against $\sigma_j\to0$ in $L^1_{\rm loc}$.
+
+If $z_j\in\Om_j$ and $(s,\frac12X)\notin E_j$, then $z_j$ stays bounded by the last claim of Proposition~\ref{ind}, and a limit point has positive distance from $\R\times\overline\Sigma$. There $\bar\eta_E>0$, whereas $\eta_j(z_j)=0$, a contradiction.
+\end{proof}
+
+\section{The ends, and proof of Theorem \ref{main}}\label{sec:end}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $K$ be as in Proposition~\ref{scale}, and let $h'=K\eps^2$. Then $h_j\le h'$ and so $P_{h'}$ holds for large $j$. In this section we use the original unit. Lemma~\ref{test} and its proof apply with $h'$ in place of $h$: $\tau$ is bounded and supported in $E\cap\{d\le2K\eps^2\}$, which consists of two sets of diameter at most $C\eps^2$. So $\|\tau\|^2\le C\eps^{10}$ and by \eqref{en}
+\begin{equation}\label{ten}
+\|\sigma\|^2+\int_\Om\eta_E\le C\eps^{10}.
+\end{equation}
+A ball of radius $c_*\eps$ about the centre lies in $E''\cap\{d>h'\}\subset\Om$, and $\sigma=\theta-1$ there. Testing with a cut-off function of this ball, \eqref{dual} gives $|\theta-1|\eps^3\le C\eps^5\eps^{1/2}$. So $\theta_j\to1$.
+
+Now consider one of the ends, let $s$ be measured from the end point of $E$ as before, and let $x=\eps^2x'$, $x'=(p,X)$. In these coordinates $E_j$ converges locally to $P=\{p>\frac12X\cdot B_\infty X\}$, $E_j''$ converges to a paraboloid $P''$ with $\overline{P''}\subset P$, and by \eqref{slice} with $h=\eps^2$, $N=1$ the rescaled functions $\eta_{E_j}$ converge in $C^1_{\rm loc}$ to $\eta_P$ from \eqref{etaP} with $\varkappa>0$; for points in a bounded set and small $h$ the bracket vanishes outside a bounded set of $m$ and the integrands converge uniformly (the part with $u<-2/h$ is empty). (With $h=\eps^2$ the unit of Section~\ref{sec:setup} is $\eps^2$.) By \eqref{ten} the rescaled $\sigma_j$ satisfy $\|\sigma_j\|\le C$ and $\int_{\Om_j}\eta_{E_j}\le C$. So $T\sigma_j$ is bounded in $L^6$. It is also bounded in $W^{2,p}_{\rm loc}$ for $p<\infty$: for the part of $\sigma_j$ in a ball $B_{2R}$ this is the Calder\'on--Zygmund estimate, and $T$ of the rest is bounded in $L^6$ and biharmonic in $B_{2R}$. As in Step 1 of the proof of Lemma~\ref{blow}, for a subsequence $\eta_j\to\eta_\infty$ in $C^1_{\rm loc}$, $\chi_{\Om_j}\to\chi_{\Om_\infty}$ in $L^1_{\rm loc}$, and $\eta_\infty=0$, $\nabla\eta_\infty=0$ a.e.\ on $\Om_\infty$. With $\sigma_\infty=\chi_P-\chi_{\Om_\infty}$ we have $\|\sigma_\infty\|<\infty$, $\eta_\infty=\eta_P-T\sigma_\infty$ (a bounded sequence $T\sigma_j$ in $\dot H^1$ converges weakly to $T\sigma_\infty$) and $\int_{\Om_\infty}\eta_P<\infty$ by Fatou's lemma. By \eqref{angle} and Lemma~\ref{M} condition (M) holds in the limit; at the other end $\ax$ is replaced by $-\ax$ and $\gamma$ by $\pi-\gamma$. Lemma~\ref{parab} gives $\sigma_\infty=0$. So $\eta_j\to\eta_P$, which vanishes in $P$, and as in the proof of Proposition~\ref{scale} every compact subset of $P$ is contained in $\Om_j$ if $j$ is large.
+
+The focal set of $E_j$ is contained in the closure of every ellipsoid confocal with $E_j$ and contained in it, in particular in a fixed smaller confocal ellipsoid $E'''_j\subset E''_j$, with squared semi-axes $a_i^2-\frac34a_3^2$. The part of $\overline{E'''_j}$ with $d>h'$ lies in $\Om_j$ by $P_{h'}$. The part with $d\le h'$ lies, in the rescaled coordinates at each end, in a fixed compact subset of $P$, hence in $\Om_j$. So $\Om_j$ contains the focal set of $E_j$, and $\Om_j=E_j$ by Lemma~\ref{facts}(v). This contradicts the assumption that $\Om_j$ is not an ellipsoid.
+\end{proof}
+
+\section{The first condition alone: proof of Theorem \ref{neg}}\label{sec:neg}
+In this section $L$ is large, $\ell=\log L$, and constants $C$ and the symbols $O(\cdot)$, $o(\cdot)$ refer to $L\to\infty$. We write $\Gamma(x)=1/(4\pi|x|)$ and $G_0(x)=1/|x|$. Points are $x=(s,y,z)$ in an orthonormal system in which
+\[
+e=(1,0,1)/\sqrt2 ,
+\]
+and $\rho=\sqrt{y^2+z^2}$. The ``tube'' of radius $R_1$ is $\{|s|<3L,\ \rho<R_1\}$.
+
+\subsection{Construction}
+Let $\delta=2^{-10}$, $b(t)=1-t^2-\delta t^4$, $b_+=\max(b,0)$ and
+\[
+\psi=\ell\,\re b\bigl(\xi/L\bigr)-\tfrac14\rho^2,\qquad\xi=s-z+i\sqrt2\,y .
+\]
+Let $W$ be the minimiser of $\int_{\R^3}|\nabla W|^2$ among all $W\in\dot H^1(\R^3)$ with $W\ge\psi$ almost everywhere in $B_{3L}=B_{3L}(0)$. It exists and is unique, because the set of these functions is closed, convex and nonempty. Let $Z=\{x\in B_{3L}:W=\psi\}$ and $\Om_L=\operatorname{int}Z$.
+
+The vector $(1,i\sqrt2,-1)$ of coefficients of $\xi$ has bilinear square $0$ and is orthogonal to $e$. So $\re b(\xi/L)$ is harmonic and independent of the coordinate in the direction $e$, and
+\begin{equation}\label{psi}
+\Delta\psi=-1,\qquad\pd_e\psi=-\frac z{2\sqrt2}.
+\end{equation}
+In $B_{3L}$ we have $|\re b(\xi/L)-b(s/L)|\le C\rho/L$. So $\psi\ge0$ implies $\rho\le C\sqrt\ell$ and $|s|<\frac32L$, and $\psi<0$ for $2L\le|x|\le3L$.
+
+\begin{lemma}\label{obs}
+{\rm(a)} $W=\Gamma*\chi_Z$ and $W\in C^1$. {\rm(b)} There is $R$, independent of $L$, with $Z\subset\{|s|<\frac32L,\ \rho<R\}$ and $W(s,0,0)=\ell\,b_+(s/L)+O(1)$ for $|s|\le2L$. {\rm(c)} $Z$ is star-shaped with respect to every point of a ball about $0$, and $|Z\setminus\Om_L|=0$. $\Om_L$ is open, bounded, connected and Lipschitz, it is invariant under $x\mapsto-x$ and $y\mapsto-y$, and it satisfies {\rm(F)}, with $\pd_eU=z/(2\sqrt2)$.
+\end{lemma}
+\begin{proof}
+(a) For $\epsilon>0$ let $W_\epsilon$ minimise $\frac12\int|\nabla W|^2+\frac1{2\epsilon}\int_{B_{3L}}(\psi-W)_+^2$. Then $W_\epsilon\ge0$ and $-\Delta W_\epsilon=f_\epsilon:=\epsilon^{-1}(\psi-W_\epsilon)_+\chi_{B_{3L}}$. The function $(\psi-W_\epsilon-\epsilon)_+$ on $B_{3L}$ vanishes near the boundary. Testing $-\Delta(\psi-W_\epsilon)=1-f_\epsilon$ with it, where $1-f_\epsilon\le0$ on its support, shows that it is zero. So $0\le f_\epsilon\le1$ and $W_\epsilon=\Gamma*f_\epsilon$. For $\epsilon\to0$ along a sequence, $f_\epsilon\to f$ weakly-$*$, $0\le f\le1$, and $W_\epsilon\to\Gamma*f$ in $C^1_{\rm loc}$. The functional at $W_\epsilon$ is at most $\frac12\int|\nabla W|^2$. So $\int_{B_{3L}}(\psi-W_\epsilon)_+^2=O(\epsilon)$, the limit satisfies the constraint, and by weak lower semicontinuity its energy is at most that of $W$. So it is the minimiser $W$. Where $W>\psi$ we have $f=0$. On $Z$ we have $D^2W=D^2\psi$ almost everywhere, so $f=-\Delta\psi=1$. As $\psi(0)=\ell>0$, $W$ is not zero, so $f\ne0$, $Z$ is nonempty and $W>0$ in $\R^3$. Hence $Z\subset\{\psi>0\}$ is compact in $B_{2L}$.
+
+(b) Let $\mathcal T=\{\rho^2<2b_+(s/L)\}$ and $W_0=\Gamma*\chi_{\mathcal T}$. For $|s|\le2L$ and $\rho\le C\sqrt\ell$
+\begin{equation}\label{tube}
+W_0=\ell\,b_+(s/L)+O(1+\log(2+\rho)).
+\end{equation}
+To see this split at axial distance $H=4(2+\rho)$. The inner part is $O(1+\log H)$. In the outer part we replace the kernel by $1/(4\pi|s-s'|)$ and the area $2\pi b_+(s'/L)$ by $2\pi b_+(s/L)$, with errors $O(1)$, and integrate up to $|s-s'|=4L$. On $\mathcal T$, $W\ge\psi\ge W_0-C$. Outside $\mathcal T$ the function $W-W_0$ is superharmonic and tends to $0$ at infinity, so $W\ge W_0-C$ everywhere. By \eqref{tube} we have $W_0+C\ge\psi$ on $Z$, because $\frac14\rho^2$ absorbs the logarithm and $C\ell\rho/L$. Outside $Z$ the function $W_0-W$ is superharmonic, so $W\le W_0+C$ everywhere. At a point of $Z$ the lower bound gives $\frac14\rho^2\le C(1+\log(2+\rho))+C\ell\rho/L$, hence $\rho<R$.
+
+(c) Let $v=W-\psi$ in $B_{3L}$, so $v\ge0$ and $\Delta v=1$ outside $Z$. For $a\in\R^3$ the function $h_a=(x-a)\cdot\nabla v-2v$ is harmonic in $B_{3L}\setminus Z$ and zero on $Z$. On $|x|=3L$, by (b), $W+L|\nabla W|=O(1)$, and
+\[
+2\psi-x\cdot\nabla\psi=2\ell\bigl(1+\delta\re(\xi/L)^4\bigr)\ge2\ell(1-324\delta)>\ell ,
+\]
+because $|\xi|\le\sqrt2|x|$. Since $|\nabla v|=O(L)$ on the sphere, $h_a>0$ there if $|a|\le c_1\ell/L$. By the minimum principle $h_a\ge0$ in $B_{3L}$. So $r\mapsto v(a+r\omega)/r^2$ is nondecreasing on every ray. If the ray meets $Z$ at some point, then $v=0$ on the whole segment before it. Since $Z\ne\emptyset$, every such $a$ lies in $Z$, and $Z$ is star-shaped with respect to every point of the ball $|a|\le c_1\ell/L$. So $\lambda Z\subset\operatorname{int}Z$ for $0\le\lambda<1$. This gives $|Z\setminus\Om_L|=0$ and that $\Om_L$ is star-shaped with respect to a ball that it contains. So it is nonempty and connected, and its boundary is, in polar coordinates about $0$, the graph of a positive Lipschitz function. The symmetries follow from uniqueness. In $\Om_L$ we have $U=-W=-\psi$, and \eqref{psi} gives (F).
+\end{proof}
+
+Put $f=\chi_{\Om_L}$, $A_L(t)=\int_{\R^2}f(Lt,y,z)\dd y\dd z$ and
+\[
+I_n=\int_\R t^nb_+(t)\dd t,\qquad D=\int_\R b_+^2,\qquad\mathcal E=(8\delta)^2\Bigl(I_6-\frac{I_4^2}{I_2}\Bigr),\qquad\epsilon_L=\frac{\ell^2}{L^2}.
+\]
+By the strict Cauchy--Schwarz inequality $\mathcal E>0$. We shall prove Theorem~\ref{neg} with $q=2\pi\mathcal E/D$. For a kernel $P$ let $[P]=\iint f(x)f(x')P(x-x')\dd x\dd x'$.
+
+\subsection{Axial estimates}
+\begin{lemma}\label{axial}
+{\rm(a)} $A_L\to2\pi b_+$ in $L^2(\R)$. {\rm(b)} The function $w=\pd_sW$ satisfies $|w|\le C\ell/L$ and $\int|\nabla w|^2\le C\ell/L$, and for every fixed $R_1$
+\begin{equation}\label{loc}
+\int_{\rho<R_1}|\nabla w|^2=o(\ell/L).
+\end{equation}
+{\rm(c)} $[\rho^2\pd_{ss}G_0]=o(L\epsilon_L)$.
+\end{lemma}
+\begin{proof}
+(a) For a smooth function $g$ with support in $(-2,2)$ multiply $W(Lt,0,0)$ by $g(t)$ and integrate. The contribution of a unit source at $(Lu,p)$ is $\frac1L\bigl(\frac\ell{2\pi}g(u)+O(1+|\log|p||)\bigr)$. Comparison with Lemma~\ref{obs}(b) gives $\int A_Lg\to2\pi\int b_+g$. For $t>0$ the function $A_L(t)/t^2$ is nonincreasing, because $\Om_L$ is star-shaped about $0$. Monotone functions that converge weakly to a continuous function converge pointwise. With the symmetry $s\mapsto-s$ of $A_L$ and the uniform bounds, (a) follows.
+
+(b) We have $-\Delta w=\pd_sf$. On $Z$, $w=\pd_s\psi=O(\ell/L)$, and $w$ is harmonic outside $Z$ and tends to zero at infinity, so $|w|\le C\ell/L$. Moreover
+\[
+\frac L\ell\int|\nabla w|^2=-\frac L\ell\int f\,\pd_{ss}\psi\longrightarrow-2\pi\int b_+b''=2\pi\int(b_+')^2 .
+\]
+We may assume $R_1\ge R$. Let $g$ be smooth with compact support, $\lambda_L(\rho)=1$ for $\rho\le R_1$, $\lambda_L=\log(L/\rho)/\log(L/R_1)$ for $R_1\le\rho\le L$, $\lambda_L=0$ for $\rho\ge L$, and $w_g=\frac\ell Lg(s/L)\lambda_L(\rho)$. Then
+\[
+\frac L\ell\int|\nabla w_g|^2\to2\pi\int g^2,\qquad\frac L\ell\int\nabla w\cdot\nabla w_g=-\frac1L\int f\,g'(s/L)\to2\pi\int b_+'g .
+\]
+So $\frac L\ell\int|\nabla(w-w_g)|^2\to2\pi\int(b_+'-g)^2$, which can be made arbitrarily small. In $\rho<R_1$ the gradient of $w_g$ contributes only $O((\ell/L^2)^2L)$, and \eqref{loc} follows.
+
+(c) For $\varphi\in\dot H^1$ and a tube of fixed radius, $\|\varphi\|_{L^2({\rm tube})}\le C\sqrt\ell\,\|\nabla\varphi\|_{L^2}$, because $\int_{\rm tube}\Gamma(x-x')\dd x'\le C\ell$: by Schur's test the operator with kernel $\Gamma$ has norm at most $C\ell$ in $L^2$ of the tube, so $\|F\|^2_{\dot H^{-1}}\le C\ell\|F\|^2_{L^2}$ for $F$ supported there, and the claim is dual to this. Let $a\in\{1,y,z,y^2,z^2\}$. Testing $a\,\pd_sf=-a\Delta w$ with $\varphi$, multiplied by a cut-off function that is $1$ near $Z$, we get from \eqref{loc}
+\[
+\|a\,\pd_sf\|_{\dot H^{-1}}\le C\sqrt\ell\,\|\nabla w\|_{L^2({\rm tube})}=o(\ell/\sqrt L).
+\]
+Integrating by parts in $s$ and in $s'$, $[\rho^2\pd_{ss}G_0]=-\iint\pd_sf(x)\,\pd_sf(x')\,\rho(x-x')^2\,G_0(x-x')\dd x\dd x'$ in the sense of the pairing of $\dot H^{-1}$ and $\dot H^1$. Expanding $\rho(x-x')^2$ we obtain products of two of the norms above, and so $o(\ell^2/L)$. (The factor $\rho^2$ removes the point mass of $\pd_{ss}G_0$, so mollification of $f$ justifies the calculation.)
+\end{proof}
+
+\subsection{Rotation about a moving centre}
+Let $d_0(t)=-2b'(t)=4t+8\delta t^3$ and $m(s)=\frac\ell Ld_0(s/L)$ for $|s|\le2L$, continued by a smooth cut-off to a function that vanishes for $|s|\ge3L$, with $|m^{(i)}|\le C\ell L^{-1-i}$. Let
+\[
+\mathcal R=y\pd_z-(z-m(s))\pd_y .
+\]
+On $Z$ we have $\nabla W=\nabla\psi$, that is
+\begin{equation}\label{grad}
+\pd_yW=-\tfrac12y+O(\ell/L^2),\qquad\pd_zW=-\tfrac12(z-m(s))+O(\ell/L^2).
+\end{equation}
+
+\begin{lemma}\label{rot}
+{\rm(a)} $\sup|\mathcal RW|=o(\epsilon_L)$. {\rm(b)} Let $\Phi$ be a $C^1$ function with support in a tube of fixed radius, with $\sup|\Phi|\le C$ and $\|\Delta\Phi\|_{L^1}\le CL$. Then $\int f\,\mathcal R\Phi=o(L\epsilon_L)$. {\rm(c)} If $g(s)$ is bounded with its first two derivatives, then
+\begin{equation}\label{mom}
+\int f(z-m)g=o(L\epsilon_L),\qquad\int f\bigl((z-m)^2-y^2\bigr)=o(L\epsilon_L).
+\end{equation}
+{\rm(d)} Let $P$ be $\rho^2\pd_{ee}G_0$ or $z^2\pd_{ee}G_0$, and let $\bar P$ be its average over the rotations of $(y,z)$. Then $[P]=[\bar P]+o(L\epsilon_L)$.
+\end{lemma}
+\begin{proof}
+(a) By \eqref{grad} $\mathcal RW=O(\ell/L^2)$ on $Z$. Outside $Z$
+\[
+\Delta\mathcal RW=F_1,\qquad F_1=2m'\,\pd_{sy}W+m''\,\pd_yW,
+\]
+and $\mathcal RW\to0$ at infinity. By the maximum principle it suffices that $\Gamma*|F_1|=o(\epsilon_L)$. All sources have $|s|\le3L$. In a tube of fixed radius $R_1>2R+2$ we have $|\pd_yW|\le C$, which contributes $O(\ell)$ to $\Gamma*|\pd_yW|$; and by the Cauchy--Schwarz inequality and Lemma~\ref{axial}(b), $\Gamma*(|\pd_yw|\chi_{\rm tube})=O(\sqrt{\ell/L})$, because $\int_{\rm tube}|x-x'|^{-2}\dd x'\le C$. For $\rho\ge R_1$
+\begin{equation}\label{two}
+|\pd_yW|\le C\min(\rho^{-1},L\rho^{-2}),\qquad|\pd_yw|\le C\min\Bigl(\rho^{-2},\frac\ell{L\rho}\Bigr).
+\end{equation}
+The second bound for $\pd_yw$ is the interior gradient estimate for the harmonic function $w$. The potential in $|s|\le3L$ of a radially decreasing function $F(\rho)$ is at most $C\int_0^\infty F(\rho)\rho\log(1+CL/\rho)\dd\rho$, because it is largest on the axis by rearrangement; we continue the bounds \eqref{two} to $\rho<R_1$ by constants. This gives $O(L)$ for $\pd_yW$. For $\pd_yw$ we split at $\rho=L/\ell$ and $\rho=L$ and obtain $O(1+(\log\ell)^2)$. Altogether $\Gamma*|F_1|\le C\frac\ell{L^2}(1+(\log\ell)^2)=o(\ell^2/L^2)$.
+
+(b) As distributions $\mathcal Rf=-\Delta(\mathcal RW)+F_1$, and $\mathcal R$ is free of divergence. In the tube $\|F_1\|_{L^1}\le C(\frac\ell{L^2}\sqrt L\sqrt{\ell/L}+\frac\ell{L^3}L)=o(L\epsilon_L)$. So (b) follows from (a).
+
+(c) Apply (b) to $\Phi=y\,g(s)$ and $\Phi=y(z-m(s))$, multiplied by a cut-off function that is $1$ near $Z$ and has bounded first and second derivatives. These functions are bounded, and their Laplacians are bounded in a tube of volume $O(L)$.
+
+(d) Let $\mathcal R_0=y\pd_z-z\pd_y$ act on functions of $r=x-x'$. Let $r_\alpha$ be the rotation of $r$ by the angle $\alpha$ generated by $\mathcal R_0$, and $Q(r)=\frac1{2\pi}\int_0^{2\pi}(\alpha-\pi)P(r_\alpha)\dd\alpha$. Integration by parts gives $\mathcal R_0Q=P-\bar P$. As $G_0$ is invariant under rotations, $Q$ is a linear combination of products of a quadratic monomial in the transversal variables with a second derivative of $G_0$, and
+\[
+|Q|\le\frac C{|r|},\quad|\nabla Q|\le\frac C{|r|^2};\qquad|Q|+|\nabla Q|\le\frac C{|r|^3}\ \text{ for }|r|>1,\ |r_y|+|r_z|\le C .
+\]
+So $Q*f$ and $\nabla(Q*f)$ are bounded in a tube. The Fourier transform of $\Delta Q$ is bounded, since $\hat Q$ is homogeneous of degree $-2$ and smooth away from $0$; hence $\|\Delta(Q*f)\|_{L^1({\rm tube})}\le C\sqrt L\|f\|_{L^2}\le CL$. We apply (b) to $\Phi=Q*f$ and to the corresponding function of $x'$, both multiplied by a cut-off function as in (c), and add. As
+\[
+(\mathcal R_x+\mathcal R_{x'})Q(x-x')=(\mathcal R_0Q)(r)+(m(s)-m(s'))\,\pd_yQ(r),
+\]
+and the last term contributes at most $C\sup|m'|\iint ff'|r||\nabla Q|\le C\ell/L=o(L\epsilon_L)$, the claim follows.
+\end{proof}
+
+\subsection{The sign}
+\begin{proof}[Proof of Theorem~\ref{neg}]
+The centroid of $\Om_L$ is $0$. Write $P_{ij}=[r_ir_j\,\pd_{ee}G_0]$ for $i,j\in\{s,y,z\}$. Since $\pd_{ee}G_0=(3(e\cdot r)^2-|r|^2)/|r|^5$ away from $0$, $J=\sum_{i,j}(M^{-1})_{ij}P_{ij}$.
+
+\emph{Transversal integrals.} We have $\pd_{ee}G_0=\frac12(\pd_{ss}+\pd_{zz})G_0+\pd_{sz}G_0$. The mixed term has average zero after multiplication by $\rho^2$ or $z^2$. The average of $\pd_{zz}G_0$ is $-\frac12\pd_{ss}G_0$, and that of $z^2\pd_{zz}G_0$ is $\frac14\rho^2|r|^{-3}-\frac38\rho^2\pd_{ss}G_0$. With Lemma~\ref{rot}(d) and Lemma~\ref{axial}(c)
+\begin{equation}\label{PP}
+P_{yy}+P_{zz}=\tfrac14[\rho^2\pd_{ss}G_0]+o(L\epsilon_L)=o(L\epsilon_L),\qquad P_{zz}=\tfrac18[\rho^2|r|^{-3}]+o(L\epsilon_L).
+\end{equation}
+Let $M_{ij}$ be the entries of $M$. Symmetrisation, \eqref{grad} and \eqref{mom} give
+\begin{equation}\label{Bs}
+[\rho^2|r|^{-3}]=-8\pi\int f\,(y\pd_yW+z\pd_zW)=4\pi\int f\,(y^2+z(z-m))+o(L)=8\pi M_{yy}+o(L).
+\end{equation}
+We claim $[\rho^2|r|^{-3}]=8\pi^2DL+o(L)$. For $p\ne p'$ in $\R^2$, $\int_\R|p-p'|^2(\tau^2+|p-p'|^2)^{-3/2}\dd\tau=2$. So if in the double integral $f(s-\tau,p')$ could be replaced by $f(s,p')$, the result would be $2L\int A_L^2+o(L)$, and the claim would follow from Lemma~\ref{axial}(a). For smooth $a$ on $\R^2$ with compact support let $F_a(s)=\int f(s,p)a(p)\dd p$. By Lemma~\ref{axial}(b) the norm of $F_a'$ in $H^{-1}(\R)$ is at most $C_a\sqrt{\ell/L}$, so $\|F_a(\cdot-\tau)-F_a\|_{L^2}\le C_{a,H}\sqrt{\ell/L}$ for $|\tau|\le H$, since $|e^{i\tau\xi}-1|^2\le C_H\,\xi^2/(1+\xi^2)$. For kernels $c(\tau)a_1(p)a_2(p')$ with bounded $c$ supported in $|\tau|\le H$ the Cauchy--Schwarz inequality and $\|F_{a_1}\|_{L^2}\le C\sqrt L$ show that the replacement costs $o(L)$. The kernel $|p-p'|^2|r|^{-3}\le|r|^{-1}$, multiplied by a smooth function that vanishes for $|r|<\epsilon_0$ and for $|\tau|>H$ and is $1$ for $|r|>2\epsilon_0$, $|\tau|<\frac12H$, is continuous, so on the bounded set of relevant $p$, $p'$ it is a uniform limit of finite sums of such products. The remaining part of the kernel contributes at most $CL(H^{-2}+\epsilon_0^2)$ before and after the replacement. We let first $L\to\infty$, then the approximation error tend to $0$, and then $\epsilon_0\to0$ and $H\to\infty$. The claim follows, and with \eqref{PP} and \eqref{Bs}
+\begin{equation}\label{lead}
+M_{yy}=\pi DL+o(L),\qquad P_{zz}=\pi^2DL+o(L).
+\end{equation}
+
+\emph{Moments.} By the symmetry in $y$, $M_{sy}=M_{yz}=0$. Let $\beta=M_{sz}/M_{ss}$ and $S=M_{zz}-M_{sz}^2/M_{ss}$. By Lemma~\ref{axial}(a) $M_{ss}=2\pi I_2L^3(1+o(1))$. By \eqref{mom}, with $g=s/L$ and with $g=m$, $M_{sz}=\int fsm+o(L^2\epsilon_L)=O(L\ell)$, $\beta=O(\ell/L^2)$ and $M_{zz}=M_{yy}+\int fm^2+o(L\epsilon_L)$. Therefore
+\begin{align}
+S-M_{yy}&=\int fm^2-\frac{(\int fsm)^2}{M_{ss}}+o(L\epsilon_L)\notag\\
+&=2\pi L\epsilon_L\Bigl(\int b_+d_0^2-\frac{(\int b_+t\,d_0)^2}{I_2}+o(1)\Bigr)=2\pi L\epsilon_L(\mathcal E+o(1)),\label{schur}
+\end{align}
+because the linear part of $d_0=4t+8\delta t^3$ does not contribute.
+
+\emph{Conclusion.} We have $r\cdot M^{-1}r=r_s^2/M_{ss}+r_y^2/M_{yy}+(r_z-\beta r_s)^2/S$. From $|\pd_{ee}G_0|\le2|r|^{-3}$ and the bounded width, $|P_{ss}|\le CL\ell$ and $|P_{sz}|\le CL$. So the terms $P_{ss}/M_{ss}$, $\beta^2P_{ss}/S$ and $\beta P_{sz}/S$ are $o(\epsilon_L)$, and by \eqref{PP}, \eqref{lead} and \eqref{schur}
+\[
+J=\frac{P_{yy}+P_{zz}}{M_{yy}}-\frac{P_{zz}}{M_{yy}}\cdot\frac{S-M_{yy}}S+o(\epsilon_L)=-\pi\cdot\frac{2\pi L\epsilon_L\mathcal E}{\pi DL}+o(\epsilon_L)=-\frac{2\pi\mathcal E}D\,\epsilon_L+o(\epsilon_L).
+\]
+Finally, $e$ is not an eigenvector of $M$, because $M_{ss}$ is of order $L^3$ and $M_{zz}$ of order $L$. So $\Om_L$ is tilted.
+\end{proof}
+
+\begin{remark}
+For $\delta=0$ the obstacle $\psi$ is a quadratic polynomial, and the same construction gives a tilted ellipsoid: if $L$ is large, $-D^2\psi$ is positive definite with trace one, and as in Lemma~\ref{facts}(ii), with the Newtonian potential in place of $T$, there is an ellipsoid whose potential $W$ equals $\psi$ inside and is larger than $\psi$ outside, and this $W$ solves the obstacle problem. For ellipsoids $J=0$, in agreement with $\mathcal E=0$ for linear $d_0$. For $\delta=2^{-10}$ the value of $q=2\pi\mathcal E/D$ is about $5.2\cdot10^{-6}$. The proof gives no bound for the length at which $J$ becomes negative; see Section~\ref{sec:ver} for numerical values for a related family of bodies.
+\end{remark}
+
+\section{Numerical checks}\label{sec:ver}
+The following floating-point computations are not part of the proofs.
+
+\emph{Formulas.} Condition (M) was evaluated on grids in $m$, $\gamma$ and $\kappa$. The formula for $\eta_P\dv v+v\cdot\nabla\eta_P$ in Section~\ref{sec:parab} was compared with difference quotients of \eqref{etaP}, and formula \eqref{slice} with a direct integration of the potential in space.
+
+\emph{The sign of $J$.} By a method that does not use Section~\ref{sec:neg} we computed bodies that satisfy (F). We start from a spheroid with semi-axes $(a,1,1)$ whose axis makes the angle $\gamma$ with $e$ and add to its interior potential the term $0.03\re\zeta^n$, $\zeta=(s-z\cot\gamma+iy/\sin\gamma)/a$, which is harmonic and independent of the coordinate in the direction $e$. The surface of the new body is found from a boundary integral equation, and $J$ from a double surface integral. Table~\ref{tab} shows some values. For spheroids with the same $a$ and $\gamma$, at the resolution used in the table, the program gives $|J|<3\cdot10^{-11}$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccr}
+\toprule
+$\gamma$ & $n$ & $a$ & \multicolumn{1}{c}{$J$}\\
+\midrule
+$45^\circ$ & 3 & 20 & $3.60\cdot10^{-5}$\\
+$45^\circ$ & 3 & 60 & $3.7\cdot10^{-7}$\\
+$45^\circ$ & 3 & 80 & $-1.3\cdot10^{-7}$\\
+$45^\circ$ & 3 & 160 & $-1.9\cdot10^{-7}$\\
+$25^\circ$ & 3 & 40 & $1.8\cdot10^{-6}$\\
+$25^\circ$ & 3 & 80 & $-1.23\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{Computed values of $J$ for perturbed spheroids that satisfy (F). For $\gamma=25^\circ$, $a=80$, three resolutions give $-1.2303$, $-1.2270$ and $-1.2270$, in units of $10^{-6}$.}\label{tab}
+\end{table}
+
+The programs and their output are available at\\ \url{https://github.com/ssong26/Long_Eshelby_Inclusions}.
+
+\section*{Human and AI contributions}
+The author chose the problem and the direction of the work. The mathematics was found by AI systems. The matched ellipsoid, the first energy inequality and the focal criterion are from the earlier paper \cite{SongOR}, which was also written with AI systems. Theorem~\ref{main} and its proof were worked out by Claude Opus 5.6 (Anthropic, used through Claude Code) after reading the public notes \cite{DY}; what was taken from these notes is stated in Section~\ref{sec:prior}. Theorem~\ref{neg} and its proof were found by GPT-6.3 Astra Light (OpenAI, used through Codex), and checked, computed numerically and shortened by Claude Opus 5.6, which also wrote the programs and drafted the manuscript.
+
+Earlier versions of the proof of Theorem~\ref{main} were reviewed in separate sessions of Claude Opus 5.6 that were not told who had written them. These reviews found gaps, and some of the repairs were proposed by the reviewing sessions. Gemini Neon (Google), given only the planar problem of Section~\ref{sec:plane}, found another proof of its conclusion. The manuscript was then reviewed twice in the same way by new sessions, and corrected after each review. The corrections made after the last review, which are short explanations, have not been reviewed again. The author has not checked the proofs or the text. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ACKLM} H.~Ammari, Y.~Capdeboscq, H.~Kang, H.~Lee, G.~W.~Milton, H.~Zribi, Progress on the strong Eshelby's conjecture and extremal structures for the elastic moment tensor, \emph{J. Math. Pures Appl.} 94 (2010) 93--106. \href{https://doi.org/10.1016/j.matpur.2010.01.003}{doi:10.1016/j.matpur.2010.01.003}.
+\bibitem{Eshelby} J.~D.~Eshelby, The determination of the elastic field of an ellipsoidal inclusion, and related problems, \emph{Proc. R. Soc. A} 241 (1957) 376--396. \href{https://doi.org/10.1098/rspa.1957.0133}{doi:10.1098/rspa.1957.0133}.
+\bibitem{KM} H.~Kang, G.~W.~Milton, Solutions to the P\'olya--Szeg\H{o} conjecture and the weak Eshelby conjecture, \emph{Arch. Rational Mech. Anal.} 188 (2008) 93--116. \href{https://doi.org/10.1007/s00205-007-0087-z}{doi:10.1007/s00205-007-0087-z}.
+\bibitem{Liu} L.~P.~Liu, Solutions to the Eshelby conjectures, \emph{Proc. R. Soc. A} 464 (2008) 573--594. \href{https://doi.org/10.1098/rspa.2007.0219}{doi:10.1098/rspa.2007.0219}.
+\bibitem{Ma} Y.~Ma, Directional convexity for single-loading Eshelby inclusions (partial solution to PC-90197), Physics Commons, 29 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/12993}.
+\bibitem{Mort} H.~Mortazavi, An inequality for equilibrium measures and the strong Eshelby conjecture for inclusions that do not rotate, preprint, \href{https://arxiv.org/abs/2612.48237}{arXiv:2612.48237} (2026).
+\bibitem{Sakai} M.~Sakai, Regularity of a boundary having a Schwarz function, \emph{Acta Math.} 166 (1991) 263--297. \href{https://doi.org/10.1007/BF02398888}{doi:10.1007/BF02398888}.
+\bibitem{Song} S.~Song, A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values, preprint, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25554554}{doi:10.5281/zenodo.25554554}.
+\bibitem{SongOR} S.~Song, The strong Eshelby conjecture for eigenstresses with two equal principal values: estimates in the open range, version 1.0.0 (2026). \url{https://github.com/ssong26/Eshelby_Open_Range}.
+\bibitem{PC2021} X.~Zhang, Z.~Cui, Problem PC-90197, Physics Commons, 17 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2021}.
+\bibitem{DY} D.~Zhang (dawn-yearn), \emph{strong-eshelby-conjecture}, public research notes, release v0.3.0, commit \texttt{a0a069f} of 31 December 2026. \url{https://github.com/dawn-yearn/strong-eshelby-conjecture}. Files cited: \texttt{notes/negative\_reduction.md}, \texttt{proofs/arbitrary\_tilt\_inertia.md} and \texttt{proofs/annular\_first\_law\_gap.md} in the directory \texttt{releases/v0.3.0}.
+\end{thebibliography}
+\end{document}

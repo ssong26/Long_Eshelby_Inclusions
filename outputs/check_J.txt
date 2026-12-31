@@ -1,0 +1,8 @@
+gamma=45 a=20 Lm=9: J=3.6022e-05 (paper 3.600e-05) spheroid 6.4e-15 surface residual 1.5e-08 ok
+gamma=45 a=60 Lm=9: J=3.7179e-07 (paper 3.700e-07) spheroid -2.3e-14 surface residual 4.5e-09 ok
+gamma=45 a=80 Lm=9: J=-1.2957e-07 (paper -1.300e-07) spheroid 6.5e-14 surface residual 3.5e-09 ok
+gamma=45 a=160 Lm=9: J=-1.8863e-07 (paper -1.900e-07) spheroid 1.9e-12 surface residual 2.0e-09 ok
+gamma=25 a=40 Lm=9: J=1.8044e-06 (paper 1.800e-06) spheroid -2.8e-14 surface residual 4.3e-09 ok
+gamma=25 a=80 Lm=9: J=-1.2270e-06 (paper -1.230e-06) spheroid 1.9e-13 surface residual 3.0e-09 ok
+gamma=25 a=80 Lm=12: J=-1.2270e-06 (paper -1.227e-06) spheroid -1.6e-15 surface residual 4.9e-10 ok
+PASS
